@@ -38,6 +38,12 @@ AI agent skill：用固定的 Jerry UI 元件庫（方格紙、印刷感卡片�
 
 原始碼：[lazyjerry/spendbook](https://github.com/lazyjerry/spendbook)
 
+### 書籤收藏櫃（PWA）
+
+![書籤收藏櫃](docs/screenshots/bookmark-shelf.jpg)
+
+原始碼：[lazyjerry/bookmark-shelf](https://github.com/lazyjerry/bookmark-shelf)
+
 ### MCP 閘道
 
 跑在 Cloudflare Workers 的 MCP 閘道，網頁介面也用這套元件庫。
