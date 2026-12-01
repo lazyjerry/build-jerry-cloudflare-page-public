@@ -4,7 +4,7 @@ AI agent skill：用固定的 Jerry UI 元件庫（方格紙、印刷感卡片�
 
 ## 範例網站
 
-以下是用這套元件庫做出來的網站，`references/` 收了它們的頁面快照。
+以下是用這套元件庫做出來的網站。前四個在 `references/` 收了頁面快照；截圖取自 [Vibe Portfolio](https://crazyjerry.studio/vibe-portfolio/)。
 
 ### 注音鍵位密碼轉換器（P1 工具頁）
 
@@ -26,6 +26,24 @@ AI agent skill：用固定的 Jerry UI 元件庫（方格紙、印刷感卡片�
 
 ![BOX CLOCK App 介紹頁](docs/screenshots/boxclock-app.jpg)
 
+### 吃過筆記（PWA）
+
+![吃過筆記](docs/screenshots/foods.jpg)
+
+原始碼：[lazyjerry/foods](https://github.com/lazyjerry/foods)
+
+### 花錢事件簿（PWA）
+
+![花錢事件簿](docs/screenshots/spendbook.jpg)
+
+原始碼：[lazyjerry/spendbook](https://github.com/lazyjerry/spendbook)
+
+### MCP 閘道
+
+跑在 Cloudflare Workers 的 MCP 閘道，網頁介面也用這套元件庫。
+
+原始碼：[lazyjerry/mcp-gateway](https://github.com/lazyjerry/mcp-gateway)
+
 ## 目錄結構
 
 | 路徑 | 內容 |
@@ -38,6 +56,10 @@ AI agent skill：用固定的 Jerry UI 元件庫（方格紙、印刷感卡片�
 | `assets/jerry.png` | 每頁都要放的 1px 標記圖 |
 | `docs/screenshots/` | README 用的範例網站截圖 |
 | `agents/openai.yaml` | Codex 介面設定 |
+
+## 作者
+
+[Jerry Lin](https://crazyjerry.studio/)
 
 ## 授權
 
