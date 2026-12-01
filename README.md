@@ -4,7 +4,7 @@ AI agent skill：用固定的 Jerry UI 元件庫（方格紙、印刷感卡片�
 
 ## 範例網站
 
-以下是用這套元件庫做出來的網站。前四個在 `references/` 收了頁面快照；截圖取自 [Vibe Portfolio](https://crazyjerry.studio/vibe-portfolio/)。
+以下是用這套元件庫做出來的網站。前四個在 `references/` 收了頁面快照；除了 MCP 閘道，截圖都取自 [Vibe Portfolio](https://crazyjerry.studio/vibe-portfolio/)。
 
 ### 注音鍵位密碼轉換器（P1 工具頁）
 
@@ -41,6 +41,8 @@ AI agent skill：用固定的 Jerry UI 元件庫（方格紙、印刷感卡片�
 ### MCP 閘道
 
 跑在 Cloudflare Workers 的 MCP 閘道，網頁介面也用這套元件庫。
+
+![MCP 閘道授權頁](docs/screenshots/mcp-gateway.jpg)
 
 原始碼：[lazyjerry/mcp-gateway](https://github.com/lazyjerry/mcp-gateway)
 
