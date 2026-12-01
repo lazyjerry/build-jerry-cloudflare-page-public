@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerry UI 元件總表</title>
+<!--
+  元件總表 2.1.0：由 jerry-ui.py build 從 snippets.html 產生，不要手改；要改元件改 snippets.html 再 build。
+  每個元件以「▼ 編號」註解開頭、「▲ 編號」註解結尾，內容就是 jerry-ui.py snippet <編號> --demo 的輸出。
+  直接用瀏覽器開這支檔案即可目視比對；jerry-ui-visual.py 以這支檔案做幾何與互動測試。
+-->
+<script>if (typeof HTMLDialogElement === "function") document.documentElement.classList.add("has-dialog");</script>
+<link rel="stylesheet" href="jerry-ui.css">
+<script src="jerry-ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<div class="wrap is-wide">
+  <header class="top">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">J</span>JERRY UI</a>
+    <div class="top-end"><p class="pill">SPEC 2.1.0</p></div>
+  </header>
+  <main id="main">
+    <div class="stack">
+      <nav class="chips" aria-label="元件分類">
+        <a class="chip" href="#g-1">基礎</a>
+        <a class="chip" href="#g-2">版面</a>
+        <a class="chip" href="#g-3">首屏</a>
+        <a class="chip" href="#g-4">卡片</a>
+        <a class="chip" href="#g-5">動作</a>
+        <a class="chip" href="#g-6">表單</a>
+        <a class="chip" href="#g-7">內容</a>
+        <a class="chip" href="#g-8">疊層</a>
+      </nav>
+      <section class="card is-roomy" id="g-1" aria-labelledby="g-1-title">
+        <h2 id="g-1-title">基礎</h2>
+        <div class="stack">
+          <p class="eyebrow">B2:skip · 跳到主要內容</p>
+          <!-- ▼ B2:skip 跳到主要內容 -->
+          <a class="skip-link" href="#main">跳到主要內容</a>
+          <!-- ▲ B2:skip -->
+          <p class="eyebrow">B2:eyebrow · 眉題</p>
+          <!-- ▼ B2:eyebrow 眉題 -->
+          <p class="eyebrow">KEYMAP DEV TOOL</p>
+          <!-- ▲ B2:eyebrow -->
+          <p class="eyebrow">B2:lead · 導言</p>
+          <!-- ▼ B2:lead 導言 -->
+          <p class="lead">一到兩句導言：解決什麼問題、怎麼用。</p>
+          <!-- ▲ B2:lead -->
+          <p class="eyebrow">B2:meta · 補充說明</p>
+          <!-- ▼ B2:meta 補充說明 -->
+          <p class="meta">以注音大千配置、字首大寫為例。</p>
+          <!-- ▲ B2:meta -->
+          <p class="eyebrow">B2:tag · 標語</p>
+          <!-- ▼ B2:tag 標語 -->
+          <p class="tag">份量固定，越快越好</p>
+          <!-- ▲ B2:tag -->
+          <p class="eyebrow">B2:ui · App 內名稱</p>
+          <!-- ▼ B2:ui App 內名稱 -->
+          <span class="ui">設定</span>
+          <!-- ▲ B2:ui -->
+          <p class="eyebrow">B2:keys · 鍵帽</p>
+          <!-- ▼ B2:keys 鍵帽 -->
+          <code class="keys">Ji394Su3</code>
+          <!-- ▲ B2:keys -->
+        </div>
+      </section>
+      <section id="g-2" aria-labelledby="g-2-title">
+        <h2 id="g-2-title">版面</h2>
+        <div class="stack">
+          <p class="eyebrow">L1 · 容器</p>
+          <!-- ▼ L1 容器 -->
+          <div class="wrap"><p>容器內容</p></div>
+          <!-- ▲ L1 -->
+          <p class="eyebrow">L2 · 頁首（文字標誌）</p>
+          <!-- ▼ L2 頁首（文字標誌） -->
+          <header class="top">
+            <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">J</span>JERRY UI</a>
+            <div class="top-end"><p class="pill">LOCAL ONLY · NO STORAGE</p></div>
+          </header>
+          <!-- ▲ L2 -->
+          <p class="eyebrow">L2:icon · 頁首（App 圖示）</p>
+          <!-- ▼ L2:icon 頁首（App 圖示） -->
+          <header class="top">
+            <a class="brand" href="./"><img src="../assets/jerry.png" alt="" width="40" height="40">BOX CLOCK</a>
+            <div class="top-end"><nav class="chips" aria-label="語言"><a class="chip" href="en/" hreflang="en" lang="en">English</a></nav></div>
+          </header>
+          <!-- ▲ L2:icon -->
+          <p class="eyebrow">L2:nav · 頁首導覽</p>
+          <!-- ▼ L2:nav 頁首導覽 -->
+          <nav class="site-nav" aria-label="頁面">
+            <a href="./" aria-current="page">鍵位轉換</a>
+            <a href="decode/">反向解碼</a>
+          </nav>
+          <!-- ▲ L2:nav -->
+          <p class="eyebrow">L2:pill · 狀態膠囊</p>
+          <!-- ▼ L2:pill 狀態膠囊 -->
+          <p class="pill">LOCAL ONLY · NO STORAGE</p>
+          <!-- ▲ L2:pill -->
+          <p class="eyebrow">L3 · 頁尾（介紹頁）</p>
+          <!-- ▼ L3 頁尾（介紹頁） -->
+          <footer class="site-foot">
+            <nav>
+              <a href="guide/">使用教學</a>
+              <a href="privacy/">隱私權政策</a>
+            </nav>
+            <p>© 2026 作者名稱</p>
+          </footer>
+          <!-- ▲ L3 -->
+          <p class="eyebrow">L3:mono · 頁尾（工具頁）</p>
+          <!-- ▼ L3:mono 頁尾（工具頁） -->
+          <footer class="site-foot is-mono">工具名稱 · 本機即時運算 · 不保存任何資料</footer>
+          <!-- ▲ L3:mono -->
+          <p class="eyebrow">L4 · 卡片格線</p>
+          <!-- ▼ L4 卡片格線 -->
+          <div class="card-grid"><section class="card accent-blue"><p>左卡片（accent-blue）</p></section><section class="card accent-green"><p>右卡片（accent-green）</p></section><section class="card is-wide"><p>整列卡片（is-wide）</p></section></div>
+          <!-- ▲ L4 -->
+          <p class="eyebrow">L5 · 垂直堆疊</p>
+          <!-- ▼ L5 垂直堆疊 -->
+          <div class="stack"><p class="meta">第一段</p><p class="meta">第二段</p></div>
+          <!-- ▲ L5 -->
+        </div>
+      </section>
+      <section id="g-3" aria-labelledby="g-3-title">
+        <h2 id="g-3-title">首屏</h2>
+        <div class="stack">
+          <p class="eyebrow">H1 · 工具頁大標</p>
+          <!-- ▼ H1 工具頁大標 -->
+          <header class="masthead">
+            <p class="eyebrow">JERRY UI KIT</p>
+            <div class="masthead-grid">
+              <h1><span>元件</span><em>規格</em></h1>
+              <p class="lede">一句話交代這個工具能完成的工作。所有運算只在瀏覽器中執行。</p>
+            </div>
+          </header>
+          <!-- ▲ H1 -->
+          <p class="eyebrow">H2 · 介紹頁首屏卡</p>
+          <!-- ▼ H2 介紹頁首屏卡 -->
+          <section class="card hero">
+            <div>
+              <h1>標題直接說明 App 的用途</h1>
+              <p class="lead">一到兩句導言：解決什麼問題、怎麼用。</p>
+              <div class="stores"><a class="store" href="#" target="_blank" rel="noopener"><strong>App Store</strong><span>下載</span></a></div>
+            </div>
+            <img class="hero-media is-icon" src="../assets/jerry.png" alt="App 圖示" width="256" height="256">
+          </section>
+          <!-- ▲ H2 -->
+        </div>
+      </section>
+      <section id="g-4" aria-labelledby="g-4-title">
+        <h2 id="g-4-title">卡片</h2>
+        <div class="stack">
+          <p class="eyebrow">C1 · 卡片</p>
+          <!-- ▼ C1 卡片 -->
+          <section class="card accent-violet"><h2>卡片標題</h2><p>卡片內容。</p></section>
+          <!-- ▲ C1 -->
+          <p class="eyebrow">C1 變體 2 · 卡片</p>
+          <!-- ▼ C1 卡片 -->
+          <section class="card accent-coral is-roomy clearfix"><h2>繞排截圖</h2><figure class="shot is-float"><a href="../assets/jerry.png"><img src="../assets/jerry.png" alt="截圖" width="128" height="128" loading="lazy"></a></figure><p>卡片加 clearfix，截圖加 is-float，文字繞著圖排。</p></section>
+          <!-- ▲ C1 -->
+          <p class="eyebrow">C2 · 編號卡片標題</p>
+          <!-- ▼ C2 編號卡片標題 -->
+          <div class="card-heading">
+            <span class="index-badge" aria-hidden="true">01</span>
+            <div><h2 id="demo-c2-title">時間 ⇄ 分鐘</h2><p>HH:mm 與 0–1440 線性分鐘</p></div>
+          </div>
+          <!-- ▲ C2 -->
+          <p class="eyebrow">C3 · 小方塊</p>
+          <!-- ▼ C3 小方塊 -->
+          <div class="tiles">
+            <div class="tile"><h3>FOR TIME</h3><p class="tag">份量固定，越快越好</p><p>由 00:00 正數，做完按完成。</p></div>
+            <div class="tile"><h3>AMRAP</h3><p class="tag">時間固定，越多越好</p><p>固定時間倒數，完成最多輪數。</p></div>
+          </div>
+          <!-- ▲ C3 -->
+          <p class="eyebrow">C4 · 功能卡</p>
+          <!-- ▼ C4 功能卡 -->
+          <div class="feature-cards">
+            <a class="feature-card" href="#demo-sheet" data-dialog-open aria-haspopup="dialog">
+              <span class="feature-thumb" aria-hidden="true"><img src="../assets/jerry.png" width="128" height="128" alt=""></span>
+              <span class="feature-text"><strong>背景繼續計時</strong><span>切到其他 App 或關螢幕，計時與鐘聲照常。</span><span class="more">怎麼用</span></span>
+            </a>
+          </div>
+          <!-- ▲ C4 -->
+          <p class="eyebrow">C5 · 提示框</p>
+          <!-- ▼ C5 提示框 -->
+          <aside class="note">
+            <span class="note-icon" aria-hidden="true">⌁</span>
+            <div><strong>你的輸入不會離開這個頁面</strong><p>沒有伺服器傳輸、沒有資料庫、沒有追蹤碼。</p></div>
+          </aside>
+          <!-- ▲ C5 -->
+          <p class="eyebrow">C5 變體 2 · 提示框</p>
+          <!-- ▼ C5 提示框 -->
+          <aside class="note is-warn">
+            <span class="note-icon" aria-hidden="true">!</span>
+            <div><strong>注意事項</strong><ul><li>密碼不要重複使用</li><li>定期更換</li></ul></div>
+          </aside>
+          <!-- ▲ C5 -->
+          <p class="eyebrow">C6 · 推廣橫幅</p>
+          <!-- ▼ C6 推廣橫幅 -->
+          <section class="card promo" aria-labelledby="demo-promo-title">
+            <img src="../assets/jerry.png" width="64" height="64" alt="">
+            <div><p class="eyebrow">MOBILE APP</p><h2 id="demo-promo-title">手機上也能用：App 名稱</h2><p>一句話說明 App 版多了什麼。</p></div>
+            <div class="stores"><a class="store" href="#" target="_blank" rel="noopener"><strong>App Store</strong><span>下載</span></a></div>
+          </section>
+          <!-- ▲ C6 -->
+          <p class="eyebrow">C7 · 特點列</p>
+          <!-- ▼ C7 特點列 -->
+          <ul class="feature-strip" aria-label="功能說明">
+            <li><span>01</span><div><strong>精準校時</strong><p>依實際經過時間重算，不累積誤差。</p></div></li>
+            <li><span>02</span><div><strong>離線可用</strong><p>安裝後沒有網路也能開啟。</p></div></li>
+            <li><span>03</span><div><strong>保持清醒</strong><p>計時中自動保持螢幕常亮。</p></div></li>
+          </ul>
+          <!-- ▲ C7 -->
+        </div>
+      </section>
+      <section class="card is-roomy" id="g-5" aria-labelledby="g-5-title">
+        <h2 id="g-5-title">動作</h2>
+        <div class="stack">
+          <p class="eyebrow">A1 · 按鈕</p>
+          <!-- ▼ A1 按鈕 -->
+          <button class="btn is-block" type="submit">開始訓練<span class="btn-arrow" aria-hidden="true">→</span></button>
+          <!-- ▲ A1 -->
+          <p class="eyebrow">A1 變體 2 · 按鈕</p>
+          <!-- ▼ A1 按鈕 -->
+          <button class="btn secondary" type="button">次要動作</button>
+          <!-- ▲ A1 -->
+          <p class="eyebrow">A1 變體 3 · 按鈕</p>
+          <!-- ▼ A1 按鈕 -->
+          <button class="btn is-sm" type="button">小按鈕</button>
+          <!-- ▲ A1 -->
+          <p class="eyebrow">A1 變體 4 · 按鈕</p>
+          <!-- ▼ A1 按鈕 -->
+          <button class="btn is-link" type="button">恢復預設</button>
+          <!-- ▲ A1 -->
+          <p class="eyebrow">A1:link · 連結按鈕</p>
+          <!-- ▼ A1:link 連結按鈕 -->
+          <a class="btn secondary" href="guide/">使用教學</a>
+          <!-- ▲ A1:link -->
+          <p class="eyebrow">A2 · 按鈕列</p>
+          <!-- ▼ A2 按鈕列 -->
+          <div class="actions"><a class="btn" href="#">主要動作</a><a class="btn secondary" href="#">次要動作</a></div>
+          <!-- ▲ A2 -->
+          <p class="eyebrow">A3 · 商店下載鈕</p>
+          <!-- ▼ A3 商店下載鈕 -->
+          <div class="stores">
+            <a class="store" href="#" target="_blank" rel="noopener"><strong>App Store</strong><span>下載</span></a>
+            <a class="store" href="#" target="_blank" rel="noopener"><strong>Google Play</strong><span>下載</span></a>
+          </div>
+          <!-- ▲ A3 -->
+          <p class="eyebrow">A4 · 標籤連結列</p>
+          <!-- ▼ A4 標籤連結列 -->
+          <nav class="chips" aria-label="本頁段落">
+            <a class="chip" href="#demo">操作示範</a>
+            <a class="chip" href="#settings">設定</a>
+          </nav>
+          <!-- ▲ A4 -->
+          <p class="eyebrow">A4:buttons · 標籤按鈕列</p>
+          <!-- ▼ A4:buttons 標籤按鈕列 -->
+          <div class="chips" role="group" aria-label="快速套用">
+            <button class="chip" type="button">20／10 × 8</button>
+            <button class="chip" type="button">EMOM 10</button>
+          </div>
+          <!-- ▲ A4:buttons -->
+          <p class="eyebrow">A4:label · 標籤列標題</p>
+          <!-- ▼ A4:label 標籤列標題 -->
+          <span class="chips-label">快速套用</span>
+          <!-- ▲ A4:label -->
+          <p class="eyebrow">A4:tabs · 分頁切換</p>
+          <!-- ▼ A4:tabs 分頁切換 -->
+          <div data-tabs="hover">
+            <div class="chips" role="group" aria-label="選擇裝置">
+              <button class="chip" type="button" data-tab="ios" aria-pressed="true">iPhone</button>
+              <button class="chip" type="button" data-tab="android" aria-pressed="false">Android</button>
+            </div>
+            <div data-tab-panel="ios"><p>iPhone 的內容。</p></div>
+            <div data-tab-panel="android" hidden><p>Android 的內容。</p></div>
+          </div>
+          <!-- ▲ A4:tabs -->
+          <p class="eyebrow">A5 · 分段切換</p>
+          <!-- ▼ A5 分段切換 -->
+          <fieldset class="segmented">
+            <legend class="visually-hidden">統計對象</legend>
+            <label><input type="radio" name="demo-target" value="output" checked><span>轉換結果</span></label>
+            <label><input type="radio" name="demo-target" value="source"><span>原文</span></label>
+          </fieldset>
+          <!-- ▲ A5 -->
+          <p class="eyebrow">A6 · 選項卡</p>
+          <!-- ▼ A6 選項卡 -->
+          <fieldset class="options">
+            <legend>訓練模式</legend>
+            <div class="option-grid">
+              <label class="option"><input type="radio" name="demo-mode" value="fortime" checked><span><strong>FOR TIME</strong><small>正數計時，完成就停止</small></span></label>
+              <label class="option"><input type="radio" name="demo-mode" value="tabata"><span><strong>TABATA</strong><small>動作與休息交替</small></span></label>
+              <label class="option"><input type="radio" name="demo-mode" value="emom"><span><strong>EMOM</strong><small>每個間隔開始一輪</small></span></label>
+            </div>
+          </fieldset>
+          <!-- ▲ A6 -->
+          <p class="eyebrow">A7 · 說明鈕</p>
+          <!-- ▼ A7 說明鈕 -->
+          <a class="icon-btn" href="#demo-help" data-dialog-open aria-haspopup="dialog" aria-label="查看 FOR TIME 範例">?</a>
+          <!-- ▲ A7 -->
+        </div>
+      </section>
+      <section class="card is-roomy" id="g-6" aria-labelledby="g-6-title">
+        <h2 id="g-6-title">表單</h2>
+        <div class="stack">
+          <p class="eyebrow">F1 · 表單面板</p>
+          <!-- ▼ F1 表單面板 -->
+          <form class="panel" id="demo-form"><h3>時間 → 分鐘</h3><p class="meta">面板內容</p></form>
+          <!-- ▲ F1 -->
+          <p class="eyebrow">F1:title · 面板標題</p>
+          <!-- ▼ F1:title 面板標題 -->
+          <div class="panel-title">
+            <div><strong>時間設定</strong><a class="icon-btn" href="#demo-sheet" data-dialog-open aria-haspopup="dialog" aria-label="查看範例">?</a></div>
+            <small>由 00:00 正數，可設時間上限。</small>
+          </div>
+          <!-- ▲ F1:title -->
+          <p class="eyebrow">F1:section · 面板分段</p>
+          <!-- ▼ F1:section 面板分段 -->
+          <div class="panel-section"><span class="chips-label">快速套用</span></div>
+          <!-- ▲ F1:section -->
+          <p class="eyebrow">F2 · 文字欄位</p>
+          <!-- ▼ F2 文字欄位 -->
+          <div class="field">
+            <label for="demo-time">時間</label>
+            <input id="demo-time" class="num" type="text" value="09:30" placeholder="HH:mm" inputmode="numeric" aria-describedby="demo-time-hint" required>
+            <p class="hint" id="demo-time-hint">24 小時制，例如 09:30</p>
+          </div>
+          <!-- ▲ F2 -->
+          <p class="eyebrow">F2 變體 2 · 文字欄位</p>
+          <!-- ▼ F2 文字欄位 -->
+          <div class="field is-invalid">
+            <label for="demo-time-bad">時間</label>
+            <input id="demo-time-bad" class="num" type="text" value="25:99" aria-describedby="demo-time-bad-hint">
+            <p class="hint" id="demo-time-bad-hint">請輸入 24 小時制時間，例如 09:30</p>
+          </div>
+          <!-- ▲ F2 -->
+          <p class="eyebrow">F2:select · 下拉欄位</p>
+          <!-- ▼ F2:select 下拉欄位 -->
+          <div class="field">
+            <label for="demo-prep">準備倒數</label>
+            <select id="demo-prep"><option value="0">直接開始</option><option value="10" selected>10 秒</option></select>
+          </div>
+          <!-- ▲ F2:select -->
+          <p class="eyebrow">F2:textarea · 多行欄位</p>
+          <!-- ▼ F2:textarea 多行欄位 -->
+          <div class="field">
+            <label for="demo-source">原文</label>
+            <textarea id="demo-source" placeholder="例如：我愛台灣" maxlength="2000" spellcheck="false" aria-describedby="demo-source-hint"></textarea>
+            <p class="hint" id="demo-source-hint">最多 2000 字。</p>
+          </div>
+          <!-- ▲ F2:textarea -->
+          <p class="eyebrow">F2:control · 組合欄位</p>
+          <!-- ▼ F2:control 組合欄位 -->
+          <div class="field">
+            <label for="demo-rounds">總輪數</label>
+            <div class="unit-input"><input id="demo-rounds" type="number" min="1" max="99" value="8" inputmode="numeric"><span>輪</span></div>
+          </div>
+          <!-- ▲ F2:control -->
+          <p class="eyebrow">F2:group · 群組欄位</p>
+          <!-- ▼ F2:group 群組欄位 -->
+          <div class="field">
+            <span class="field-label" id="demo-vol-label">提示音量</span>
+            <div class="stepper" role="group" aria-labelledby="demo-vol-label"><button type="button" data-step="-1" aria-label="降低">−</button><input type="number" min="20" max="100" step="5" value="50" inputmode="numeric" aria-labelledby="demo-vol-label"><span aria-hidden="true">%</span><button type="button" data-step="1" aria-label="提高">+</button></div>
+          </div>
+          <!-- ▲ F2:group -->
+          <p class="eyebrow">F2:row · 欄位並排</p>
+          <!-- ▼ F2:row 欄位並排 -->
+          <div class="field-row"><div class="field"><label for="demo-s">開始日期</label><input id="demo-s" type="date"></div><div class="field"><label for="demo-e">結束日期</label><input id="demo-e" type="date"></div></div>
+          <!-- ▲ F2:row -->
+          <p class="eyebrow">F2:row 變體 2 · 欄位並排</p>
+          <!-- ▼ F2:row 欄位並排 -->
+          <div class="field-row is-3"><div class="field"><label for="demo-y">年</label><input id="demo-y" class="num" type="number"></div><div class="field"><label for="demo-m">月</label><input id="demo-m" class="num" type="number"></div><div class="field"><label for="demo-d">日</label><input id="demo-d" class="num" type="number"></div></div>
+          <!-- ▲ F2:row -->
+          <p class="eyebrow">F3 · 輸入框附按鈕</p>
+          <!-- ▼ F3 輸入框附按鈕 -->
+          <div class="input-group">
+            <input id="demo-pw" type="password" placeholder="在這裡輸入" autocomplete="off" spellcheck="false">
+            <button type="button" aria-label="顯示內容">顯示</button>
+          </div>
+          <!-- ▲ F3 -->
+          <p class="eyebrow">F4 · 開關</p>
+          <!-- ▼ F4 開關 -->
+          <label class="switch"><span><strong>字首大寫</strong><small>「太難了」→ W94S06Xk7</small></span><input type="checkbox" id="demo-switch" checked><i aria-hidden="true"></i></label>
+          <!-- ▲ F4 -->
+          <p class="eyebrow">F4:list · 開關清單</p>
+          <!-- ▼ F4:list 開關清單 -->
+          <div class="switches"><label class="switch"><span><strong>移除聲調鍵</strong><small>「我愛你」→ ji9su</small></span><input type="checkbox" id="demo-sw2"><i aria-hidden="true"></i></label></div>
+          <!-- ▲ F4:list -->
+          <p class="eyebrow">F5 · 滑桿</p>
+          <!-- ▼ F5 滑桿 -->
+          <div class="range">
+            <label for="demo-len">最少字元數 <output for="demo-len">8</output></label>
+            <input id="demo-len" type="range" min="6" max="20" value="8">
+            <div class="scale"><span>6</span><span>20</span></div>
+          </div>
+          <!-- ▲ F5 -->
+          <p class="eyebrow">F6 · 結果區</p>
+          <!-- ▼ F6 結果區 -->
+          <output class="result" id="demo-output" aria-live="polite" data-empty="結果會顯示於此"></output>
+          <!-- ▲ F6 -->
+          <p class="eyebrow">F6 變體 2 · 結果區</p>
+          <!-- ▼ F6 結果區 -->
+          <output class="result is-code is-success" id="demo-output-code" aria-live="polite" aria-labelledby="demo-code-label">Ji394Su3</output>
+          <!-- ▲ F6 -->
+          <p class="eyebrow">F6 變體 3 · 結果區</p>
+          <!-- ▼ F6 結果區 -->
+          <output class="result is-warn" id="demo-output-warn" aria-live="polite">有 1 個字有多種讀音</output>
+          <!-- ▲ F6 -->
+          <p class="eyebrow">F6 變體 4 · 結果區</p>
+          <!-- ▼ F6 結果區 -->
+          <output class="result is-error" id="demo-output-error" aria-live="polite">無法轉換：含有非中文字元</output>
+          <!-- ▲ F6 -->
+          <p class="eyebrow">F6:head · 結果區標題列</p>
+          <!-- ▼ F6:head 結果區標題列 -->
+          <div class="result-head">
+            <span class="field-label" id="demo-code-label">轉換結果</span>
+            <button class="btn is-sm" type="button" data-copy="demo-output-code">複製結果</button>
+          </div>
+          <!-- ▲ F6:head -->
+          <p class="eyebrow">F7 · 量表</p>
+          <!-- ▼ F7 量表 -->
+          <div class="meter" role="img" aria-label="安全強度 60%"><span style="--value: 60%"></span></div>
+          <!-- ▲ F7 -->
+          <p class="eyebrow">F7:head · 量表標題列</p>
+          <!-- ▼ F7:head 量表標題列 -->
+          <div class="meter-head"><span>安全強度</span><strong class="is-mid">還差一點</strong></div>
+          <!-- ▲ F7:head -->
+          <p class="eyebrow">F7:head 變體 2 · 量表標題列</p>
+          <!-- ▼ F7:head 量表標題列 -->
+          <div class="meter-head"><span>安全強度</span><strong class="is-good">很安全</strong></div>
+          <!-- ▲ F7:head -->
+          <p class="eyebrow">F7:head 變體 3 · 量表標題列</p>
+          <!-- ▼ F7:head 量表標題列 -->
+          <div class="meter-head"><span>安全強度</span><strong>太弱</strong></div>
+          <!-- ▲ F7:head -->
+          <p class="eyebrow">F8 · 檢核清單</p>
+          <!-- ▼ F8 檢核清單 -->
+          <ul class="checklist" aria-live="polite">
+            <li class="is-pass">至少 8 個字元</li>
+            <li class="is-pass">包含數字</li>
+            <li>包含特殊符號</li>
+            <li class="is-fail">不是常見密碼</li>
+          </ul>
+          <!-- ▲ F8 -->
+          <p class="eyebrow">F9 · 雙欄操作區</p>
+          <!-- ▼ F9 雙欄操作區 -->
+          <div class="split"><div class="stack"><p class="meta">左欄</p></div><div class="stack"><p class="meta">右欄</p></div></div>
+          <!-- ▲ F9 -->
+          <p class="eyebrow">F10 · 狀態訊息</p>
+          <!-- ▼ F10 狀態訊息 -->
+          <p class="status is-error" id="demo-status" role="alert">請輸入 24 小時制時間，例如 09:30</p>
+          <!-- ▲ F10 -->
+          <p class="eyebrow">F10 變體 2 · 狀態訊息</p>
+          <!-- ▼ F10 狀態訊息 -->
+          <p class="status is-ok" id="demo-status-ok" role="status">已套用設定</p>
+          <!-- ▲ F10 -->
+          <p class="eyebrow">F11 · 單位輸入</p>
+          <!-- ▼ F11 單位輸入 -->
+          <div class="unit-input"><input id="demo-rounds2" type="number" min="1" max="99" value="8" inputmode="numeric"><span>輪</span></div>
+          <!-- ▲ F11 -->
+          <p class="eyebrow">F11:time · 分秒輸入</p>
+          <!-- ▼ F11:time 分秒輸入 -->
+          <div class="unit-input is-time"><input id="demo-limit-min" type="number" min="0" max="99" value="20" inputmode="numeric"><span>分</span><input id="demo-limit-sec" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="秒"><span>秒</span></div>
+          <!-- ▲ F11:time -->
+          <p class="eyebrow">F12 · 數字增減器</p>
+          <!-- ▼ F12 數字增減器 -->
+          <div class="stepper" role="group" aria-labelledby="demo-vol-label">
+            <button type="button" data-step="-1" aria-label="降低音量">−</button>
+            <input type="number" min="20" max="100" step="5" value="50" inputmode="numeric" aria-labelledby="demo-vol-label">
+            <span aria-hidden="true">%</span>
+            <button type="button" data-step="1" aria-label="提高音量">+</button>
+          </div>
+          <!-- ▲ F12 -->
+          <p class="eyebrow">F13 · 徽章列</p>
+          <!-- ▼ F13 徽章列 -->
+          <ul class="badges" aria-label="已符合的項目">
+            <li class="badge is-pass">長度 12 以上</li>
+            <li class="badge is-pass">含數字</li>
+            <li class="badge">含特殊符號</li>
+          </ul>
+          <!-- ▲ F13 -->
+        </div>
+      </section>
+      <section class="card is-roomy" id="g-7" aria-labelledby="g-7-title">
+        <h2 id="g-7-title">內容</h2>
+        <div class="stack">
+          <p class="eyebrow">X1 · 範例展示</p>
+          <!-- ▼ X1 範例展示 -->
+          <div class="example" aria-label="轉換範例"><span>我愛你</span><span aria-hidden="true">→</span><code class="keys">Ji394Su3</code></div>
+          <!-- ▲ X1 -->
+          <p class="eyebrow">X2 · 步驟</p>
+          <!-- ▼ X2 步驟 -->
+          <ol class="steps">
+            <li>在任何 App 長按，圈選要轉換的文字。</li>
+            <li>按「<span class="ui">分享</span>」。</li>
+          </ol>
+          <!-- ▲ X2 -->
+          <p class="eyebrow">X2:illustrated · 附圖步驟</p>
+          <!-- ▼ X2:illustrated 附圖步驟 -->
+          <ol class="steps is-illustrated">
+            <li><img src="../assets/jerry.png" alt="" width="90" height="90"><div><strong>點「分享」</strong><p>Safari 點下方工具列的分享鈕。</p></div></li>
+            <li><img src="../assets/jerry.png" alt="" width="90" height="90"><div><strong>點「加入主畫面」</strong><p>分享選單往下滑就會看到。</p></div></li>
+          </ol>
+          <!-- ▲ X2:illustrated -->
+          <p class="eyebrow">X3 · 截圖</p>
+          <!-- ▼ X3 截圖 -->
+          <figure class="shot"><a href="../assets/jerry.png"><img src="../assets/jerry.png" alt="截圖說明" width="128" height="128" loading="lazy"></a><figcaption>Android 設定頁</figcaption></figure>
+          <!-- ▲ X3 -->
+          <p class="eyebrow">X3 變體 2 · 截圖</p>
+          <!-- ▼ X3 截圖 -->
+          <figure class="shot is-device"><a><img src="../assets/jerry.png" alt="手機截圖" width="128" height="128" loading="lazy"></a></figure>
+          <!-- ▲ X3 -->
+          <p class="eyebrow">X3:video · 示範影片</p>
+          <!-- ▼ X3:video 示範影片 -->
+          <figure class="shot is-device"><video width="480" height="1040" controls muted loop playsinline preload="none" aria-label="操作示範"><source src="demo.mp4" type="video/mp4"></video><figcaption>iPhone（模擬器）</figcaption></figure>
+          <!-- ▲ X3:video -->
+          <p class="eyebrow">X3:row · 截圖並排</p>
+          <!-- ▼ X3:row 截圖並排 -->
+          <div class="shot-row"><figure class="shot"><a href="../assets/jerry.png"><img src="../assets/jerry.png" alt="截圖一" width="128" height="128" loading="lazy"></a></figure><figure class="shot"><a href="../assets/jerry.png"><img src="../assets/jerry.png" alt="截圖二" width="128" height="128" loading="lazy"></a></figure></div>
+          <!-- ▲ X3:row -->
+          <p class="eyebrow">X3:demo · 影片配步驟</p>
+          <!-- ▼ X3:demo 影片配步驟 -->
+          <div class="demo"><figure class="shot is-device"><video width="480" height="1040" controls muted loop playsinline preload="none" aria-label="示範"><source src="demo.mp4" type="video/mp4"></video></figure><ol class="steps"><li>步驟在右。</li></ol></div>
+          <!-- ▲ X3:demo -->
+          <p class="eyebrow">X4 · 逐項對應</p>
+          <!-- ▼ X4 逐項對應 -->
+          <ul class="tokens" aria-label="逐字對應">
+            <li><span class="src">我</span><span class="out">ji3</span></li>
+            <li class="is-alt"><span class="src">愛</span><span class="out">94</span></li>
+            <li class="is-error"><span class="src">☺</span><span class="out">?</span></li>
+          </ul>
+          <!-- ▲ X4 -->
+          <p class="eyebrow">X5 · 數據格</p>
+          <!-- ▼ X5 數據格 -->
+          <dl class="stats" aria-live="polite">
+            <div class="stat is-total"><dt>總字數</dt><dd>12</dd></div>
+            <div class="stat"><dt>數字</dt><dd>4</dd></div>
+            <div class="stat"><dt>英文大寫</dt><dd>2</dd></div>
+          </dl>
+          <!-- ▲ X5 -->
+          <p class="eyebrow">X6 · 名詞說明</p>
+          <!-- ▼ X6 名詞說明 -->
+          <dl class="def-list">
+            <dt>FOR TIME<small>份量固定，越快越好</small></dt><dd>做完指定的動作與次數，成績是完成時間。</dd>
+            <dt>AMRAP<small>時間固定，越多越好</small></dt><dd>在倒數時間內循環動作。</dd>
+          </dl>
+          <!-- ▲ X6 -->
+        </div>
+      </section>
+      <section id="g-8" aria-labelledby="g-8-title">
+        <h2 id="g-8-title">疊層</h2>
+        <div class="stack">
+          <p class="eyebrow">D1 · 對話框</p>
+          <!-- ▼ D1 對話框 -->
+          <dialog class="sheet" id="demo-sheet" aria-labelledby="demo-sheet-title">
+            <div class="sheet-body" tabindex="-1" autofocus>
+              <div class="sheet-head">
+                <div><p class="eyebrow">1.1.0 版新功能</p><h2 id="demo-sheet-title">背景繼續計時</h2></div>
+                <button class="sheet-x" type="button" data-dialog-close aria-label="關閉">×</button>
+              </div>
+              <p>切到其他 App 或鎖定螢幕，計時照常。</p>
+              <p class="sheet-foot"><button class="btn" type="button" data-dialog-close>知道了</button></p>
+            </div>
+          </dialog>
+          <!-- ▲ D1 -->
+          <p class="eyebrow">D1 變體 2 · 對話框</p>
+          <!-- ▼ D1 對話框 -->
+          <dialog class="sheet is-narrow accent-violet" id="demo-help" aria-labelledby="demo-help-title">
+            <div class="sheet-body" tabindex="-1" autofocus>
+              <div class="sheet-head">
+                <div><h2 id="demo-help-title">FOR TIME 範例</h2></div>
+                <button class="sheet-x" type="button" data-dialog-close aria-label="關閉">×</button>
+              </div>
+              <p>21-15-9 次，越快越好。</p>
+              <p class="sheet-foot"><button class="btn" type="button" data-dialog-close>我知道了</button></p>
+            </div>
+          </dialog>
+          <!-- ▲ D1 -->
+          <p class="eyebrow">D2 · 全螢幕執行畫面</p>
+          <!-- ▼ D2 全螢幕執行畫面 -->
+          <section class="stage" id="demo-stage" aria-labelledby="demo-stage-label">
+            <div class="stage-top"><span>TABATA</span><span>螢幕常亮：已開啟</span></div>
+            <div class="stage-main">
+              <p class="stage-label" id="demo-stage-label">動作</p>
+              <time class="stage-value" datetime="PT15S">00:15</time>
+              <div class="stage-progress" aria-hidden="true"><span></span></div>
+              <p class="stage-sub">第 3 ／ 8 輪</p>
+              <p class="stage-note">接下來 · 休息 10 秒</p>
+            </div>
+            <div class="stage-controls">
+              <button class="btn is-primary" type="button" id="demo-pause">暫停</button>
+              <button class="btn" type="button" id="demo-reset">重置</button>
+              <button class="btn is-done" type="button" id="demo-done">完成</button>
+            </div>
+          </section>
+          <!-- ▲ D2 -->
+          <p class="eyebrow">M1 · Jerry 標記圖</p>
+          <!-- ▼ M1 Jerry 標記圖 -->
+          <img class="jerry-mark" src="../assets/jerry.png" width="1" height="1" alt="" aria-hidden="true">
+          <!-- ▲ M1 -->
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-foot is-mono">Jerry UI · 元件總表 · 由 snippets.html 產生</footer>
+</div>
+<img class="jerry-mark" src="../assets/jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>

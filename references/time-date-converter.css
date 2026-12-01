@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  --ink: #172035;
+  --muted: #687087;
+  --paper: #f5f3ed;
+  --card: #fffef9;
+  --line: #d9d8d1;
+  --coral: #f06c54;
+  --violet: #7856c9;
+  --blue: #2679b9;
+  --green: #27866b;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(23, 32, 53, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 53, .045) 1px, transparent 1px),
+    var(--paper);
+  background-size: 24px 24px;
+}
+
+.hero, main, footer { width: calc(100% - 48px); margin-inline: auto; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  padding: 72px 0 48px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.eyebrow { grid-column: 1 / -1; margin: 0; font: 700 .76rem/1.2 ui-monospace, monospace; letter-spacing: .22em; color: var(--coral); }
+h1 { margin: 0; font-size: clamp(3.4rem, 8vw, 7rem); line-height: .82; letter-spacing: -.075em; }
+h1 span { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.intro { align-self: end; max-width: 28rem; margin: 0; padding-left: 24px; border-left: 5px solid var(--coral); font-size: 1.12rem; line-height: 1.7; }
+
+main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 38px 0 56px; }
+.tool-card { --accent: var(--coral); min-width: 0; padding: 30px; background: var(--card); border: 1px solid var(--line); border-top: 7px solid var(--accent); box-shadow: 7px 7px 0 rgba(23, 32, 53, .1); }
+.accent-violet { --accent: var(--violet); }
+.accent-blue { --accent: var(--blue); }
+.accent-green { --accent: var(--green); }
+
+.card-heading { display: flex; gap: 18px; align-items: center; margin-bottom: 26px; }
+.index { display: grid; place-items: center; width: 58px; height: 58px; flex: 0 0 auto; color: white; background: var(--accent); border-radius: 50%; font: 800 1rem/1 ui-monospace, monospace; }
+h2, h3, p { margin-top: 0; }
+h2 { margin-bottom: 4px; font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -.035em; }
+.card-heading p { margin: 0; color: var(--muted); }
+.converter-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+form { display: flex; flex-direction: column; gap: 10px; padding: 22px; background: #f8f7f2; border: 1px solid var(--line); }
+h3 { margin-bottom: 5px; font-size: 1rem; }
+label { color: var(--muted); font-size: .8rem; font-weight: 750; letter-spacing: .04em; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field-row > div { display: flex; flex-direction: column; gap: 10px; }
+input, button { width: 100%; min-height: 46px; border: 1px solid #b7b9c0; font: inherit; }
+input { padding: 9px 12px; color: var(--ink); background: white; border-radius: 2px; }
+.time-input { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+input:focus { outline: 3px solid color-mix(in srgb, var(--accent) 25%, transparent); border-color: var(--accent); }
+button { margin-top: 5px; color: white; background: var(--ink); border-color: var(--ink); font-weight: 800; cursor: pointer; transition: transform .12s, background .12s; }
+button:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+output { display: block; min-height: 62px; margin-top: 4px; padding: 12px 14px; color: var(--ink); background: white; border-left: 5px solid var(--accent); font-weight: 750; line-height: 1.55; }
+output:empty::before { content: "結果會顯示於此"; color: #9195a1; font-weight: 500; }
+output.error { color: #a42f2f; border-color: #c84343; }
+footer { padding: 25px 0 48px; color: var(--muted); border-top: 1px solid var(--line); font: .75rem/1.5 ui-monospace, monospace; text-align: center; text-transform: uppercase; letter-spacing: .08em; }
+
+@media (max-width: 1400px) {
+  main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .hero, main, footer { width: calc(100% - 32px); }
+  main { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding-top: 48px; }
+  .intro { padding-left: 16px; }
+  .converter-grid { grid-template-columns: 1fr; }
+  .tool-card { padding: 20px; box-shadow: 4px 4px 0 rgba(23, 32, 53, .1); }
+  .field-row { grid-template-columns: 1fr; }
+}

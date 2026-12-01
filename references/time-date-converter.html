@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="時間與日期雙向換算工具">
+  <title>HRM 時間日期換算器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">HRM DEV TOOL</p>
+    <h1>時間日期<br><span>換算器</span></h1>
+    <p class="intro">分鐘、跨夜時差、週末天數與週期，一頁完成雙向換算。</p>
+  </header>
+
+  <main>
+    <section class="tool-card accent-coral">
+      <div class="card-heading">
+        <span class="index">01</span>
+        <div><h2>時間 ⇄ 分鐘</h2><p>HH:mm 與 0–1440 線性分鐘</p></div>
+      </div>
+      <div class="converter-grid">
+        <form id="time-to-minutes-form">
+          <h3>時間 → 分鐘</h3>
+          <label for="clock-time">時間</label>
+          <input id="clock-time" class="time-input" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01]\d|2[0-3]):[0-5]\d" placeholder="HH:mm" title="請輸入 24 小時制時間，例如 09:30" value="09:30" required>
+          <button type="submit">換算分鐘</button>
+          <output id="time-to-minutes-output" aria-live="polite"></output>
+        </form>
+        <form id="minutes-to-time-form">
+          <h3>分鐘 → 時間</h3>
+          <label for="linear-minutes">線性分鐘（0–1440）</label>
+          <input id="linear-minutes" type="number" min="0" max="1440" value="570" required>
+          <button type="submit">換算時間</button>
+          <output id="minutes-to-time-output" aria-live="polite"></output>
+        </form>
+      </div>
+    </section>
+
+    <section class="tool-card accent-violet">
+      <div class="card-heading">
+        <span class="index">02</span>
+        <div><h2>跨夜時差</h2><p>相同時間視為跨夜 1440 分鐘</p></div>
+      </div>
+      <div class="converter-grid">
+        <form id="time-difference-form">
+          <h3>起訖時間 → 分鐘差</h3>
+          <div class="field-row">
+            <div><label for="difference-start">開始</label><input id="difference-start" class="time-input" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01]\d|2[0-3]):[0-5]\d" placeholder="HH:mm" title="請輸入 24 小時制時間，例如 22:00" value="22:00" required></div>
+            <div><label for="difference-end">結束</label><input id="difference-end" class="time-input" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01]\d|2[0-3]):[0-5]\d" placeholder="HH:mm" title="請輸入 24 小時制時間，例如 06:30" value="06:30" required></div>
+          </div>
+          <button type="submit">計算時差</button>
+          <output id="time-difference-output" aria-live="polite"></output>
+        </form>
+        <form id="duration-to-end-form">
+          <h3>開始＋分鐘 → 結束</h3>
+          <div class="field-row">
+            <div><label for="duration-start">開始</label><input id="duration-start" class="time-input" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01]\d|2[0-3]):[0-5]\d" placeholder="HH:mm" title="請輸入 24 小時制時間，例如 22:00" value="22:00" required></div>
+            <div><label for="duration-minutes">分鐘（1–1440）</label><input id="duration-minutes" type="number" min="1" max="1440" value="510" required></div>
+          </div>
+          <button type="submit">推算結束時間</button>
+          <output id="duration-to-end-output" aria-live="polite"></output>
+        </form>
+      </div>
+    </section>
+
+    <section class="tool-card accent-blue">
+      <div class="card-heading">
+        <span class="index">03</span>
+        <div><h2>週末統計</h2><p>日期區間包含開始日與結束日</p></div>
+      </div>
+      <div class="converter-grid">
+        <form id="weekend-count-form">
+          <h3>日期區間 → 週末天數</h3>
+          <div class="field-row">
+            <div><label for="weekend-start">開始日期</label><input id="weekend-start" type="date" required></div>
+            <div><label for="weekend-end">結束日期</label><input id="weekend-end" type="date" required></div>
+          </div>
+          <button type="submit">統計週末</button>
+          <output id="weekend-count-output" aria-live="polite"></output>
+        </form>
+        <form id="weekend-range-form">
+          <h3>目標天數 → 最早結束日</h3>
+          <label for="weekend-reverse-start">開始日期</label>
+          <input id="weekend-reverse-start" type="date" required>
+          <div class="field-row">
+            <div><label for="target-saturdays">週六數</label><input id="target-saturdays" type="number" min="0" max="520" value="2" required></div>
+            <div><label for="target-sundays">週日數</label><input id="target-sundays" type="number" min="0" max="520" value="2" required></div>
+          </div>
+          <button type="submit">尋找日期區間</button>
+          <output id="weekend-range-output" aria-live="polite"></output>
+        </form>
+      </div>
+    </section>
+
+    <section class="tool-card accent-green">
+      <div class="card-heading">
+        <span class="index">04</span>
+        <div><h2>週期日期</h2><p>一週固定為 7 天</p></div>
+      </div>
+      <div class="converter-grid">
+        <form id="weeks-to-range-form">
+          <h3>開始＋週數 → 日期區間</h3>
+          <div class="field-row">
+            <div><label for="weeks-start">開始日期</label><input id="weeks-start" type="date" required></div>
+            <div><label for="week-count">週數</label><input id="week-count" type="number" min="1" max="520" value="4" required></div>
+          </div>
+          <button type="submit">推算結束日期</button>
+          <output id="weeks-to-range-output" aria-live="polite"></output>
+        </form>
+        <form id="range-to-weeks-form">
+          <h3>日期區間 → 週數</h3>
+          <div class="field-row">
+            <div><label for="range-start">開始日期</label><input id="range-start" type="date" required></div>
+            <div><label for="range-end">結束日期</label><input id="range-end" type="date" required></div>
+          </div>
+          <button type="submit">換算週數</button>
+          <output id="range-to-weeks-output" aria-live="polite"></output>
+        </form>
+      </div>
+    </section>
+
+    <section class="tool-card accent-coral">
+      <div class="card-heading">
+        <span class="index">05</span>
+        <div><h2>時間加減分鐘</h2><p>輸入正負分鐘數，推算 24 小時制結果</p></div>
+      </div>
+      <div class="converter-grid">
+        <form id="time-adjustment-form">
+          <h3>時間＋正負分鐘 → 結果時間</h3>
+          <div class="field-row">
+            <div><label for="adjustment-time">時間</label><input id="adjustment-time" class="time-input" type="text" inputmode="numeric" maxlength="5" pattern="(?:[01]\d|2[0-3]):[0-5]\d" placeholder="HH:mm" title="請輸入 24 小時制時間，例如 09:30" value="09:30" required></div>
+            <div><label for="adjustment-minutes">正負分鐘數</label><input id="adjustment-minutes" type="number" step="1" value="30" placeholder="例如 30 或 -30" required></div>
+          </div>
+          <button type="submit">計算結果時間</button>
+          <output id="time-adjustment-output" aria-live="polite"></output>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>Dates are calculated in the browser · No data leaves this page</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>操作說明｜注音密碼</title>
+<meta name="description" content="注音密碼的操作說明：在 Android 與 iPhone 的任何 App 圈選文字，就能轉換成鍵盤上實際敲下的按鍵。附兩個平台的示範影片。">
+<link rel="canonical" href="/guide/">
+<link rel="alternate" hreflang="zh-Hant" href="/guide/">
+<link rel="alternate" hreflang="en" href="/en/guide/">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/assets/icon-256.png" alt="" width="40" height="40">注音密碼</a>
+    <a class="lang" href="/en/guide/" hreflang="en" lang="en">English</a>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1>操作說明</h1>
+      <p class="lead">在任何 App 圈選文字就能轉換，不必切回注音密碼。下面是兩個平台的實際操作。</p>
+      <nav class="jump" aria-label="平台">
+        <a href="#android">Android</a>
+        <a href="#ios">iPhone</a>
+        <a href="#app">在 App 裡轉換</a>
+      </nav>
+    </section>
+
+    <section class="card" id="android">
+      <h2>Android：從選取選單轉換</h2>
+      <div class="demo">
+        <figure>
+          <video width="480" height="1070" poster="/assets/demo/android-zh-TW.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="Android 示範：在 Chrome 圈選「我的密碼」，從選單轉換並複製結果">
+            <source src="/assets/demo/android-zh-TW.mp4" type="video/mp4">
+          </video>
+          <figcaption>Galaxy A14，Chrome</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>在任何 App 長按，圈選要轉換的文字。</li>
+          <li>在跳出的選單按「⋮」，選「轉換為密碼」。有些 App 會直接列在選單上。</li>
+          <li>面板顯示轉換結果，可以在這裡換鍵盤配置與選項。</li>
+          <li>按「複製」帶走結果；圈選的是可以編輯的欄位時，也可以按「取代」直接換掉原文。</li>
+        </ol>
+      </div>
+      <p class="meta">也可以從「分享」選「注音密碼」開啟，這時原文無法編輯，只能複製結果。</p>
+    </section>
+
+    <section class="card" id="ios">
+      <h2>iPhone：從「分享」轉換</h2>
+      <div class="demo">
+        <figure>
+          <video width="480" height="1042" poster="/assets/demo/ios-zh-Hant.jpg" controls autoplay muted loop playsinline preload="metadata" aria-label="iPhone 示範：在 Safari 圈選「我的密碼」，從分享面板轉換並複製結果">
+            <source src="/assets/demo/ios-zh-Hant.mp4" type="video/mp4">
+          </video>
+          <figcaption>iPhone 模擬器，Safari</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>在任何 App 長按，圈選要轉換的文字。</li>
+          <li>在選單按「分享⋯」。選單放不下時，先按右側的箭頭翻頁。</li>
+          <li>在分享面板選「轉換為密碼」：上排的 App 列與下方的動作清單都有。</li>
+          <li>面板顯示轉換結果，可以在這裡換鍵盤配置與選項。</li>
+          <li>按「複製」，回到原本的 App 貼上。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card" id="app">
+      <h2>在 App 裡轉換</h2>
+      <p>打開注音密碼，在「輸入文字」打字，轉換結果即時顯示，按「複製」就好。鍵盤配置與選項在下方的設定。</p>
+      <a class="cta" href="/">回到注音密碼首頁</a>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="/">首頁</a>
+      <a href="/privacy/">隱私權政策</a>
+      <a href="/terms/">使用條款</a>
+      <a href="https://zhuyin-keymap.<custom-domain>/">網頁版</a>
+    </nav>
+    <p>© 2026 <a href="https://github.com/lazyjerry/">Jerry Lin</a></p>
+  </footer>
+</div>
+<script>
+  // 系統要求減少動態時不自動播放，改由使用者按播放。
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('video').forEach((video) => { video.removeAttribute('autoplay'); video.pause(); });
+  }
+</script>
+</body>
+</html>

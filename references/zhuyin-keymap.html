@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注音鍵位密碼轉換器｜中文轉英文按鍵、字元統計、密碼標準檢核</title>
+  <meta name="description" content="把中文或其他語言依注音等鍵盤配置換成實際按下的英文按鍵，並統計字元、依 NIST、OWASP、PCI DSS 等常見密碼標準檢核。全部在瀏覽器完成。">
+  <link rel="canonical" href="https://zhuyin-keymap.<custom-domain>/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="注音鍵位密碼轉換器">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://zhuyin-keymap.<custom-domain>/">
+  <meta property="og:title" content="注音鍵位密碼轉換器｜中文轉英文按鍵、字元統計、密碼標準檢核">
+  <meta property="og:description" content="把中文或其他語言依注音等鍵盤配置換成實際按下的英文按鍵，並統計字元、依 NIST、OWASP、PCI DSS 等常見密碼標準檢核。全部在瀏覽器完成。">
+  <meta property="og:image" content="https://zhuyin-keymap.<custom-domain>/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="注音鍵位密碼轉換器：中文依鍵盤配置換成英文按鍵，例如「我愛台灣」→ Ji394W96J0">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="注音鍵位密碼轉換器｜中文轉英文按鍵、字元統計、密碼標準檢核">
+  <meta name="twitter:description" content="把中文或其他語言依注音等鍵盤配置換成實際按下的英文按鍵，並統計字元、依 NIST、OWASP、PCI DSS 等常見密碼標準檢核。全部在瀏覽器完成。">
+  <meta name="twitter:image" content="https://zhuyin-keymap.<custom-domain>/og-image.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "注音鍵位密碼轉換器", "url": "https://zhuyin-keymap.<custom-domain>/", "description": "把中文或其他語言依注音等鍵盤配置換成英文按鍵，統計字元、依常見密碼標準檢核，並可反向解碼。", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "zh-Hant-TW", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/lazyjerry/zhuyin-keymap"}</script>
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="注音鍵位">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script type="module" crossorigin src="/assets/main-BvZwtdOx.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/announce-vLzKjk8f.js">
+  <link rel="stylesheet" crossorigin href="/assets/announce-DrH1KgvQ.css">
+</head>
+<body>
+  <a class="skip-link" href="#source">跳到輸入欄</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="注音鍵位密碼轉換器首頁"><span class="brand-mark" aria-hidden="true">ㄅ</span><span>KEYMAP DEV TOOL</span></a>
+    <nav class="site-nav" aria-label="頁面">
+      <a href="/" aria-current="page">鍵位轉換</a>
+      <a href="/decode">反向解碼</a>
+      <a class="nav-app" href="https://zhuyin-keymap-app.<custom-domain>/" target="_blank" rel="noopener">App 下載 ↗</a>
+    </nav>
+    <div class="privacy-pill"><span></span>LOCAL ONLY · NO STORAGE</div>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="eyebrow">KEYMAP DEV TOOL</p>
+    <div class="hero-grid">
+      <h1><span>注音鍵位</span><em>密碼轉換</em></h1>
+      <p class="lede">把中文或其他語言，依鍵盤配置換成實際按下的英文按鍵，順便統計字元並對照常見密碼標準。</p>
+    </div>
+  </section>
+
+  <main class="layout">
+    <section class="tool-card wide" aria-labelledby="encode-title">
+      <div class="tool-heading">
+        <span class="section-number" aria-hidden="true">01</span>
+        <div><h2 id="encode-title">文字轉鍵位</h2><p>輸入任何語言，換成在美式鍵盤上實際敲下的按鍵</p></div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <label class="field-label" for="source">原文</label>
+          <textarea id="source" maxlength="2000" placeholder="例如：我愛台灣、안녕하세요、Привет" spellcheck="false" aria-describedby="source-hint"></textarea>
+          <p class="hint" id="source-hint">最多 2000 字。英文、數字與半形符號維持原樣。</p>
+          <label class="field-label" for="keyboard">鍵盤配置</label>
+          <select id="keyboard"></select>
+          <div class="toggles">
+            <label class="toggle-row" id="row-auto">
+              <span><strong>其他語系自動套用對應鍵盤</strong><small>韓、俄、希臘文用原生配置</small></span>
+              <input type="checkbox" id="opt-auto" checked><i aria-hidden="true"></i>
+            </label>
+            <label class="toggle-row" id="row-tone1">
+              <span><strong>一聲輸出空白鍵</strong><small>關閉後一聲不輸出按鍵</small></span>
+              <input type="checkbox" id="opt-tone1" checked><i aria-hidden="true"></i>
+            </label>
+            <label class="toggle-row" id="row-drop-tones">
+              <span><strong>移除聲調鍵</strong><small>「我愛你」→ ji9su</small></span>
+              <input type="checkbox" id="opt-drop-tones"><i aria-hidden="true"></i>
+            </label>
+            <label class="toggle-row" id="row-capitalize">
+              <span><strong>字首大寫</strong><small>「太難了」→ W94S06Xk7</small></span>
+              <input type="checkbox" id="opt-capitalize" checked><i aria-hidden="true"></i>
+            </label>
+            <label class="toggle-row" id="row-pinyin" hidden>
+              <span><strong>拼音附加聲調數字</strong><small>例如 ni3hao3；一聲為 1、輕聲為 5</small></span>
+              <input type="checkbox" id="opt-pinyin-tone"><i aria-hidden="true"></i>
+            </label>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="output-head">
+            <span class="field-label" id="output-label">轉換結果</span>
+            <button type="button" class="btn" id="copy" disabled>複製結果</button>
+          </div>
+          <output class="result" id="output" aria-labelledby="output-label" aria-live="polite"></output>
+          <p class="status" id="encode-status" role="status"></p>
+          <div class="breakdown">
+            <span class="field-label">讀音拆解</span>
+            <p class="hint">破音字可在下拉選單改讀音，紅框為無法對應的字元；橘色 ␣ 標示空白鍵，複製時是真正的空白。</p>
+            <ul class="breakdown-list" id="breakdown" aria-label="逐字對應"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card accent-purple" aria-labelledby="stats-title">
+      <div class="tool-heading">
+        <span class="section-number" aria-hidden="true">02</span>
+        <div><h2 id="stats-title">字元統計</h2><p>計算總字數、英文大小寫、數字與特殊符號</p></div>
+      </div>
+      <div class="card-body">
+        <fieldset class="segmented">
+          <legend class="visually-hidden">統計對象</legend>
+          <label><input type="radio" name="stats-target" value="output" checked><span>轉換結果</span></label>
+          <label><input type="radio" name="stats-target" value="source"><span>原文</span></label>
+        </fieldset>
+        <dl class="stat-grid" id="stats" aria-live="polite">
+          <div class="stat total"><dt>總字數</dt><dd data-key="total">0</dd></div>
+          <div class="stat"><dt>數字</dt><dd data-key="digit">0</dd></div>
+          <div class="stat"><dt>特殊符號</dt><dd data-key="symbol">0</dd></div>
+          <div class="stat"><dt>英文大寫</dt><dd data-key="upper">0</dd></div>
+          <div class="stat"><dt>英文小寫</dt><dd data-key="lower">0</dd></div>
+          <div class="stat"><dt>空白</dt><dd data-key="space">0</dd></div>
+          <div class="stat"><dt>其他文字</dt><dd data-key="letter">0</dd></div>
+        </dl>
+        <p class="hint" style="margin-top:12px">總字數以使用者看到的字元計算（emoji、組合字算一個）；特殊符號含半形標點與 emoji。</p>
+        <div class="check-summary">
+          <div class="meter-head"><span>密碼檢核項目</span><strong id="check-count">符合 0 / 0 項</strong></div>
+          <ul class="check-chips" id="check-list" aria-live="polite" aria-label="已符合的密碼檢核項目"></ul>
+          <p class="hint" id="check-missing"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-card accent-green" aria-labelledby="pw-title">
+      <div class="tool-heading">
+        <span class="section-number" aria-hidden="true">03</span>
+        <div><h2 id="pw-title">密碼標準檢核</h2><p>把轉換結果當作密碼，逐項比對常見標準</p></div>
+      </div>
+      <div class="card-body">
+        <div class="meter-head"><span>粗估熵值 <span id="entropy-bits">0</span> bits</span><strong id="entropy-label">等待輸入</strong></div>
+        <div class="meter" role="img" id="entropy-meter" aria-label="粗估強度 0%"><span id="entropy-bar"></span></div>
+        <ul class="standards" id="standards" aria-live="polite"></ul>
+        <ul class="warnings" id="warnings"></ul>
+        <p class="hint" style="margin-top:12px">只檢查能從字串本身判斷的條款；常見密碼清單為內建精簡版，無法取代外洩密碼資料庫比對。熵值以字元集大小估算，有規律的密碼實際強度更低。</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="app-promo" aria-labelledby="app-promo-title">
+    <img src="/icons/app-icon.png" width="64" height="64" alt="">
+    <div>
+      <p class="eyebrow">MOBILE APP</p>
+      <h2 id="app-promo-title">手機上也能轉：注音密碼 App</h2>
+      <p>在任何 App 圈選文字就能轉成密碼，全部在裝置上完成，不連網、不收集資料。</p>
+    </div>
+    <div class="store-links">
+      <a class="store" href="https://apps.apple.com/app/id6831894757" target="_blank" rel="noopener"><strong>App Store</strong><span>立即下載</span></a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=<reverse-domain>.zhuyinkeymap" target="_blank" rel="noopener"><strong>Google Play</strong><span>立即下載</span></a>
+      <a class="more-link" href="https://zhuyin-keymap-app.<custom-domain>/" target="_blank" rel="noopener">了解更多 →</a>
+    </div>
+  </section>
+
+  <section class="privacy-note">
+    <span class="lock" aria-hidden="true">⌁</span>
+    <div><strong>輸入內容不會離開這個頁面</strong><p>轉換、統計與檢核都在瀏覽器完成；沒有伺服器傳輸、沒有資料庫、沒有追蹤碼。只會下載一份公開的注音字典檔。</p></div>
+  </section>
+  <footer>
+    © 2026 <a href="https://github.com/lazyjerry/zhuyin-keymap" rel="noopener">github.com/lazyjerry/zhuyin-keymap</a>
+    <span>·</span> <a href="https://github.com/lazyjerry/zhuyin-keymap/blob/main/LICENSE" rel="noopener license">MIT License</a>
+    <span>·</span> 詞庫：<a href="https://github.com/openvanilla/McBopomofo" rel="noopener">McBopomofo</a>（MIT，<a href="https://github.com/lazyjerry/zhuyin-keymap/blob/main/THIRD-PARTY-NOTICES.md" rel="noopener">授權聲明</a>）
+  </footer>
+  <img class="marker" src="/jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- P1 工具頁骨架 v2.0.0：首屏 H1、容器 .wrap.is-wide、頁尾 L3 is-mono。區塊順序固定，見 index.md「頁型」。 -->
+<title>{{工具名稱}}｜{{一句話用途}}</title>
+<meta name="description" content="{{一句話用途}}">
+<script>if (typeof HTMLDialogElement === "function") document.documentElement.classList.add("has-dialog");</script>
+<link rel="stylesheet" href="jerry-ui.css">
+<link rel="stylesheet" href="app.css">
+<script src="jerry-ui.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<div class="wrap is-wide">
+  <header class="top">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">{{首字}}</span>{{EN TOOL NAME}}</a>
+    <div class="top-end">
+      <p class="pill">LOCAL ONLY · NO STORAGE</p>
+    </div>
+  </header>
+
+  <header class="masthead">
+    <p class="eyebrow">{{EN EYEBROW}}</p>
+    <div class="masthead-grid">
+      <h1><span>{{主標實心}}</span><em>{{主標描邊}}</em></h1>
+      <p class="lede">{{導言}}</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="card-grid">
+      <section class="card is-roomy accent-coral is-wide" aria-labelledby="tool-1-title">
+        <div class="card-heading">
+          <span class="index-badge" aria-hidden="true">01</span>
+          <div><h2 id="tool-1-title">{{卡片名稱}}</h2><p>{{卡片範圍}}</p></div>
+        </div>
+        <form class="panel" id="{{form-id}}">
+          <div class="field">
+            <label for="{{input-id}}">{{欄位名稱}}</label>
+            <input id="{{input-id}}" type="text" required>
+          </div>
+          <button class="btn is-block" type="submit">{{動作}}</button>
+          <output class="result" id="{{output-id}}" aria-live="polite" data-empty="結果會顯示於此"></output>
+          <p class="status" id="{{status-id}}" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <aside class="note">
+      <span class="note-icon" aria-hidden="true">⌁</span>
+      <div><strong>{{隱私重點}}</strong><p>{{隱私說明}}</p></div>
+    </aside>
+  </main>
+
+  <footer class="site-foot is-mono">{{工具名稱}} · {{本機即時運算}} · {{不保存任何資料}}</footer>
+</div>
+<img class="jerry-mark" src="jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>

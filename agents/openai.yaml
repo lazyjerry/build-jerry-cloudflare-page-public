@@ -1,0 +1,6 @@
+interface:
+  display_name: "Build Jerry Cloudflare Page"
+  short_description: "建立 Jerry 風格的網站或網頁並發布至 Cloudflare Pages"
+  default_prompt: "使用 $build-jerry-cloudflare-page 套用 Jerry UI 元件庫建立一個 Cloudflare Pages 網頁。"
+policy:
+  allow_implicit_invocation: false

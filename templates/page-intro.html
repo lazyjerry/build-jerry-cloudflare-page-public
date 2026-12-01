@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- P2 介紹頁骨架 v2.0.0：首屏 H2、容器 .wrap、頁尾 L3。區塊順序固定，見 index.md「頁型」。 -->
+<title>{{產品名稱}}｜{{一句話用途}}</title>
+<meta name="description" content="{{一到兩句產品說明}}">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>if (typeof HTMLDialogElement === "function") document.documentElement.classList.add("has-dialog");</script>
+<link rel="stylesheet" href="jerry-ui.css">
+<link rel="stylesheet" href="app.css">
+<script src="jerry-ui.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/icon-256.png" alt="" width="40" height="40">{{產品名稱}}</a>
+    <div class="top-end">
+      <nav class="chips" aria-label="語言">
+        <a class="chip" href="en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="card hero">
+      <div>
+        <h1>{{標題直接說明用途}}</h1>
+        <p class="lead">{{導言}}</p>
+        <div class="stores">
+          <a class="store" href="{{App Store 網址}}" target="_blank" rel="noopener"><strong>App Store</strong><span>下載</span></a>
+          <a class="store" href="{{Google Play 網址}}" target="_blank" rel="noopener"><strong>Google Play</strong><span>下載</span></a>
+        </div>
+      </div>
+      <img class="hero-media is-icon" src="assets/icon-256.png" alt="{{產品名稱}} App 圖示" width="256" height="256">
+    </section>
+
+    <section class="card">
+      <h2>{{功能重點}}</h2>
+      <ul>
+        <li>{{一句話一個重點}}</li>
+      </ul>
+      <div class="actions">
+        <a class="btn" href="guide/">使用教學</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>不連網、不收集資料</h2>
+      <p>{{資料只存在裝置上的說明}}詳見<a href="privacy/">隱私權政策</a>。</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <nav>
+      <a href="guide/">使用教學</a>
+      <a href="privacy/">隱私權政策</a>
+    </nav>
+    <p>© {{年份}} <a href="https://github.com/lazyjerry/">Jerry Lin</a></p>
+  </footer>
+</div>
+<img class="jerry-mark" src="jerry.png" width="1" height="1" alt="" aria-hidden="true">
+</body>
+</html>

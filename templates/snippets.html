@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Jerry UI 元件規格</title>
+<!--
+  Jerry UI 元件規格 版本：2.1.0
+
+  這份檔案是每個元件 HTML 結構的唯一來源。不要在專案裡手寫元件，用
+    jerry-ui.py snippet <編號> --set 欄位=值 ...
+  產生；jerry-ui.py check 會拿頁面上每個元件和這裡的結構比對（E24）。
+
+  每個 <template> 是一個元件（或一個元件的變體，編號寫成 F2:select）：
+  - 註解區寫用途、欄位（slot）與示範值（demo，JSON）。欄位名後加 ? 表示可省略，加 [] 表示清單。
+  - {{欄位}}           插入文字或屬性值，會跳脫 HTML。
+  - {{{欄位}}}         插入原始 HTML（可放其他元件），結構檢查視為「任意元素」。
+  - {{{欄位:F4}}}      插入原始 HTML，但只能放 F4 元件。
+  - data-if="欄位"     欄位是空值時整個元素不輸出；結構檢查視為可省略。
+  - data-each="欄位"   依清單重複輸出，清單每一項是物件（或字串，用 {{.}} 取值）；結構檢查視為可重複。
+  - <j-group>          只輸出子元素，用來讓多個兄弟元素一起重複或一起省略。
+  - {{欄位}} 當屬性名  欄位為真時輸出該布林屬性，例如 {{checked}}。
+  - ?欄位.屬性="…"     欄位有值時才輸出這個屬性。
+  - 屬性值整個是 {{欄位}} 而欄位為空時，屬性不輸出。
+-->
+</head>
+<body>
+
+<!-- ===================== 基礎 ===================== -->
+
+<template id="B2:skip" data-name="跳到主要內容" data-group="基礎">
+<!--
+用途：每頁 <body> 的第一個元素，連到 main#main。
+slot text?=跳到主要內容: 連結文字
+demo: {"text": "跳到主要內容"}
+-->
+<a class="skip-link" href="#main">{{text}}</a>
+</template>
+
+<template id="B2:eyebrow" data-name="眉題" data-group="基礎">
+<!--
+用途：標題上方的小標。英文大寫或簡短中文。
+slot text: 眉題文字
+demo: {"text": "KEYMAP DEV TOOL"}
+-->
+<p class="eyebrow">{{text}}</p>
+</template>
+
+<template id="B2:lead" data-name="導言" data-group="基礎">
+<!--
+用途：h1 或 h2 下方的一到兩句導言。
+slot text: 導言，可含連結
+demo: {"text": "一到兩句導言：解決什麼問題、怎麼用。"}
+-->
+<p class="lead">{{{text}}}</p>
+</template>
+
+<template id="B2:meta" data-name="補充說明" data-group="基礎">
+<!--
+用途：段落後的小字補充，例如前提條件。
+slot text: 補充說明，可含連結
+demo: {"text": "以注音大千配置、字首大寫為例。"}
+-->
+<p class="meta">{{{text}}}</p>
+</template>
+
+<template id="B2:tag" data-name="標語" data-group="基礎">
+<!--
+用途：方塊或清單項目的一句副標，珊瑚紅字。
+slot text: 標語
+demo: {"text": "份量固定，越快越好"}
+-->
+<p class="tag">{{text}}</p>
+</template>
+
+<template id="B2:ui" data-name="App 內名稱" data-group="基礎">
+<!--
+用途：文中提到 App 的按鈕或選項名稱，外面加「」。
+slot text: 名稱
+demo: {"text": "設定"}
+-->
+<span class="ui">{{text}}</span>
+</template>
+
+<template id="B2:keys" data-name="鍵帽" data-group="基礎">
+<!--
+用途：按鍵、程式值、轉換結果的等寬標示。
+slot text: 內容
+demo: {"text": "Ji394Su3"}
+-->
+<code class="keys">{{text}}</code>
+</template>
+
+<!-- ===================== 版面 ===================== -->
+
+<template id="L1" data-name="容器" data-group="版面">
+<!--
+用途：<body> 底下唯一的版面容器。P1 工具頁加 wide，P2 介紹頁不加。
+slot wide?: 填 is-wide（P1）
+slot content: 依序放 L2、H1（只有 P1）、main、L3
+demo: {"wide": "", "content": "<p>容器內容</p>"}
+-->
+<div class="wrap {{wide}}">{{{content}}}</div>
+</template>
+
+<template id="L2" data-name="頁首（文字標誌）" data-group="版面">
+<!--
+用途：頁首。品牌用一個字的色塊標誌，右側放導覽、狀態膠囊、語言切換或小按鈕。
+slot mark: 標誌字，一個字
+slot name: 品牌名
+slot end?: 右側內容：L2:nav、L2:pill、A4、A1（is-sm）
+demo: {"mark": "J", "name": "JERRY UI", "end": "<p class=\"pill\">LOCAL ONLY · NO STORAGE</p>"}
+-->
+<header class="top">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">{{mark}}</span>{{name}}</a>
+  <div class="top-end">{{{end}}}</div>
+</header>
+</template>
+
+<template id="L2:icon" data-name="頁首（App 圖示）" data-group="版面">
+<!--
+用途：頁首。品牌用 App 圖示。
+slot icon: 圖示路徑
+slot name: 品牌名
+slot end?: 右側內容：L2:nav、L2:pill、A4、A1（is-sm）
+demo: {"icon": "../assets/jerry.png", "name": "BOX CLOCK", "end": "<nav class=\"chips\" aria-label=\"語言\"><a class=\"chip\" href=\"en/\" hreflang=\"en\" lang=\"en\">English</a></nav>"}
+-->
+<header class="top">
+  <a class="brand" href="./"><img src="{{icon}}" alt="" width="40" height="40">{{name}}</a>
+  <div class="top-end">{{{end}}}</div>
+</header>
+</template>
+
+<template id="L2:nav" data-name="頁首導覽" data-group="版面">
+<!--
+用途：工具有多個頁面時的頁首導覽，放在 L2 的 end。
+slot links[]: {href, text, current?}，目前頁面的 current 填 page
+demo: {"links": [{"href": "./", "text": "鍵位轉換", "current": "page"}, {"href": "decode/", "text": "反向解碼"}]}
+-->
+<nav class="site-nav" aria-label="頁面">
+  <a data-each="links" href="{{href}}" aria-current="{{current}}">{{text}}</a>
+</nav>
+</template>
+
+<template id="L2:pill" data-name="狀態膠囊" data-group="版面">
+<!--
+用途：工具頁右上角的資料處理聲明，英文大寫。
+slot text: 例如 LOCAL ONLY · NO STORAGE
+demo: {"text": "LOCAL ONLY · NO STORAGE"}
+-->
+<p class="pill">{{text}}</p>
+</template>
+
+<template id="L3" data-name="頁尾（介紹頁）" data-group="版面">
+<!--
+用途：P2 介紹頁的頁尾：連結列與版權。
+slot links[]: {href, text}
+slot copyright: 版權列，可含連結
+demo: {"links": [{"href": "guide/", "text": "使用教學"}, {"href": "privacy/", "text": "隱私權政策"}], "copyright": "© 2026 作者名稱"}
+-->
+<footer class="site-foot">
+  <nav>
+    <a data-each="links" href="{{href}}">{{text}}</a>
+  </nav>
+  <p>{{{copyright}}}</p>
+</footer>
+</template>
+
+<template id="L3:mono" data-name="頁尾（工具頁）" data-group="版面">
+<!--
+用途：P1 工具頁的一行頁尾。
+slot text: 以 · 分隔的三段說明
+demo: {"text": "工具名稱 · 本機即時運算 · 不保存任何資料"}
+-->
+<footer class="site-foot is-mono">{{text}}</footer>
+</template>
+
+<template id="L4" data-name="卡片格線" data-group="版面">
+<!--
+用途：多張卡片並排，寬螢幕兩欄。需要整列寬的卡片加 is-wide。
+slot cards: 只能放 C1 卡片
+demo: {"cards": "<section class=\"card accent-blue\"><p>左卡片（accent-blue）</p></section><section class=\"card accent-green\"><p>右卡片（accent-green）</p></section><section class=\"card is-wide\"><p>整列卡片（is-wide）</p></section>"}
+-->
+<div class="card-grid">{{{cards:C1}}}</div>
+</template>
+
+<template id="L5" data-name="垂直堆疊" data-group="版面">
+<!--
+用途：區塊內元素的固定間距，取代手寫 margin。
+slot content: 任意元件
+demo: {"content": "<p class=\"meta\">第一段</p><p class=\"meta\">第二段</p>"}
+-->
+<div class="stack">{{{content}}}</div>
+</template>
+
+<!-- ===================== 首屏 ===================== -->
+
+<template id="H1" data-name="工具頁大標" data-group="首屏">
+<!--
+用途：只用於 P1 工具頁，放在 L2 之後、main 之前。
+slot eyebrow: 英文大寫眉題
+slot solid: 主標第一行（實心），8 字內
+slot outline?: 主標第二行（描邊），8 字內
+slot lede: 導言，80 字內
+demo: {"eyebrow": "JERRY UI KIT", "solid": "元件", "outline": "規格", "lede": "一句話交代這個工具能完成的工作。所有運算只在瀏覽器中執行。"}
+-->
+<header class="masthead">
+  <p class="eyebrow">{{eyebrow}}</p>
+  <div class="masthead-grid">
+    <h1><span>{{solid}}</span><em data-if="outline">{{outline}}</em></h1>
+    <p class="lede">{{lede}}</p>
+  </div>
+</header>
+</template>
+
+<template id="H2" data-name="介紹頁首屏卡" data-group="首屏">
+<!--
+用途：只用於 P2 介紹頁首頁，main 的第一個元素。
+slot title: h1，24 字內
+slot lead: 導言
+slot actions?: 放 A3 商店下載鈕或 A2 按鈕列
+slot media: 右側圖片路徑
+slot media_alt: 圖片說明
+slot icon?: 圖片是 App 圖示時填 is-icon；直式截圖留空
+demo: {"title": "標題直接說明 App 的用途", "lead": "一到兩句導言：解決什麼問題、怎麼用。", "actions": "<div class=\"stores\"><a class=\"store\" href=\"#\" target=\"_blank\" rel=\"noopener\"><strong>App Store</strong><span>下載</span></a></div>", "media": "../assets/jerry.png", "media_alt": "App 圖示", "icon": "is-icon"}
+-->
+<section class="card hero">
+  <div>
+    <h1>{{title}}</h1>
+    <p class="lead">{{{lead}}}</p>
+    {{{actions}}}
+  </div>
+  <img class="hero-media {{icon}}" src="{{media}}" alt="{{media_alt}}" width="256" height="256">
+</section>
+</template>
+
+<!-- ===================== 卡片 ===================== -->
+
+<template id="C1" data-name="卡片" data-group="卡片">
+<!--
+用途：一張卡片一組相關操作或一個主題。只選一個重點色。
+slot id?: 卡片標題的 id（有 C2 或 h2 時填）
+slot accent?: accent-coral｜accent-violet｜accent-blue｜accent-green
+slot variant?: is-roomy（P1 工具卡）、is-wide（L4 內佔整列）、clearfix（內有 X3 is-float 繞排圖），可多個
+slot content: 卡片內容
+demo: {"accent": "accent-violet", "content": "<h2>卡片標題</h2><p>卡片內容。</p>"}
+demo: {"accent": "accent-coral", "variant": "is-roomy clearfix", "content": "<h2>繞排截圖</h2><figure class=\"shot is-float\"><a href=\"../assets/jerry.png\"><img src=\"../assets/jerry.png\" alt=\"截圖\" width=\"128\" height=\"128\" loading=\"lazy\"></a></figure><p>卡片加 clearfix，截圖加 is-float，文字繞著圖排。</p>"}
+-->
+<section class="card {{accent}} {{variant}}" ?id.aria-labelledby="{{id}}">{{{content}}}</section>
+</template>
+
+<template id="C2" data-name="編號卡片標題" data-group="卡片">
+<!--
+用途：P1 工具卡的標題，C1 的第一個元素。
+slot index: 兩位數編號，例如 01
+slot id: h2 的 id，與 C1 的 id 相同
+slot title: 卡片名稱
+slot desc?: 卡片範圍，一句，30 字內
+demo: {"index": "01", "id": "demo-c2-title", "title": "時間 ⇄ 分鐘", "desc": "HH:mm 與 0–1440 線性分鐘"}
+-->
+<div class="card-heading">
+  <span class="index-badge" aria-hidden="true">{{index}}</span>
+  <div><h2 id="{{id}}">{{title}}</h2><p data-if="desc">{{desc}}</p></div>
+</div>
+</template>
+
+<template id="C3" data-name="小方塊" data-group="卡片">
+<!--
+用途：模式、方案並列說明（只讀）。可選擇的用 A6。
+slot tiles[]: {title, tag?, text}
+demo: {"tiles": [{"title": "FOR TIME", "tag": "份量固定，越快越好", "text": "由 00:00 正數，做完按完成。"}, {"title": "AMRAP", "tag": "時間固定，越多越好", "text": "固定時間倒數，完成最多輪數。"}]}
+-->
+<div class="tiles">
+  <div class="tile" data-each="tiles"><h3>{{title}}</h3><p class="tag" data-if="tag">{{tag}}</p><p>{{{text}}}</p></div>
+</div>
+</template>
+
+<template id="C4" data-name="功能卡" data-group="卡片">
+<!--
+用途：新功能介紹，整張可點，開啟 D1 對話框。
+slot cards[]: {dialog, title, text, more, images[]: {src, width, height}}
+demo: {"cards": [{"dialog": "demo-sheet", "title": "背景繼續計時", "text": "切到其他 App 或關螢幕，計時與鐘聲照常。", "more": "怎麼用", "images": [{"src": "../assets/jerry.png", "width": "128", "height": "128"}]}]}
+-->
+<div class="feature-cards">
+  <a class="feature-card" data-each="cards" href="#{{dialog}}" data-dialog-open aria-haspopup="dialog">
+    <span class="feature-thumb" aria-hidden="true"><img data-each="images" src="{{src}}" width="{{width}}" height="{{height}}" alt=""></span>
+    <span class="feature-text"><strong>{{title}}</strong><span>{{text}}</span><span class="more">{{more}}</span></span>
+  </a>
+</div>
+</template>
+
+<template id="C5" data-name="提示框" data-group="卡片">
+<!--
+用途：隱私聲明（預設綠）放 main 最後；注意事項（warn 填 is-warn）放相關卡片之後。
+slot warn?: 注意事項填 is-warn
+slot icon: 一個字元，隱私用 ⌁、注意用 !
+slot title: 粗體一句
+slot text?: 說明，可含連結
+slot items[]?: 條列提醒（字串）
+demo: {"icon": "⌁", "title": "你的輸入不會離開這個頁面", "text": "沒有伺服器傳輸、沒有資料庫、沒有追蹤碼。"}
+demo: {"warn": "is-warn", "icon": "!", "title": "注意事項", "items": ["密碼不要重複使用", "定期更換"]}
+-->
+<aside class="note {{warn}}">
+  <span class="note-icon" aria-hidden="true">{{icon}}</span>
+  <div><strong>{{title}}</strong><p data-if="text">{{{text}}}</p><ul data-if="items"><li data-each="items">{{.}}</li></ul></div>
+</aside>
+</template>
+
+<template id="C6" data-name="推廣橫幅" data-group="卡片">
+<!--
+用途：P1 工具頁推廣 App 版，放在 main 內、C5 之前。
+slot id: h2 的 id
+slot icon: App 圖示路徑
+slot eyebrow: 英文眉題，例如 MOBILE APP
+slot title: 標題
+slot text: 一句說明
+slot stores: 放 A3
+demo: {"id": "demo-promo-title", "icon": "../assets/jerry.png", "eyebrow": "MOBILE APP", "title": "手機上也能用：App 名稱", "text": "一句話說明 App 版多了什麼。", "stores": "<div class=\"stores\"><a class=\"store\" href=\"#\" target=\"_blank\" rel=\"noopener\"><strong>App Store</strong><span>下載</span></a></div>"}
+-->
+<section class="card promo" aria-labelledby="{{id}}">
+  <img src="{{icon}}" width="64" height="64" alt="">
+  <div><p class="eyebrow">{{eyebrow}}</p><h2 id="{{id}}">{{title}}</h2><p>{{text}}</p></div>
+  {{{stores:A3}}}
+</section>
+</template>
+
+<template id="C7" data-name="特點列" data-group="卡片">
+<!--
+用途：三到四個技術特點，放在 main 內。
+slot label: 清單的 aria-label
+slot items[]: {no, title, text}
+demo: {"label": "功能說明", "items": [{"no": "01", "title": "精準校時", "text": "依實際經過時間重算，不累積誤差。"}, {"no": "02", "title": "離線可用", "text": "安裝後沒有網路也能開啟。"}, {"no": "03", "title": "保持清醒", "text": "計時中自動保持螢幕常亮。"}]}
+-->
+<ul class="feature-strip" aria-label="{{label}}">
+  <li data-each="items"><span>{{no}}</span><div><strong>{{title}}</strong><p>{{text}}</p></div></li>
+</ul>
+</template>
+
+<!-- ===================== 動作 ===================== -->
+
+<template id="A1" data-name="按鈕" data-group="動作">
+<!--
+用途：表單送出、頁內動作。主要動作不加 variant；次要填 secondary；頁首與結果區旁填 is-sm；恢復預設填 is-link；表單送出填 is-block。
+slot variant?: secondary｜is-block｜is-sm｜is-link（可多個，空白分隔）
+slot type?=button: 表單送出填 submit
+slot id?: 按鈕 id
+slot text: 動詞開頭，10 字內
+slot arrow?: true 時右側加箭頭（搭配 is-block）
+demo: {"variant": "is-block", "type": "submit", "text": "開始訓練", "arrow": true}
+demo: {"variant": "secondary", "text": "次要動作"}
+demo: {"variant": "is-sm", "text": "小按鈕"}
+demo: {"variant": "is-link", "text": "恢復預設"}
+-->
+<button class="btn {{variant}}" type="{{type}}" id="{{id}}">{{text}}<span class="btn-arrow" aria-hidden="true" data-if="arrow">→</span></button>
+</template>
+
+<template id="A1:link" data-name="連結按鈕" data-group="動作">
+<!--
+用途：外觀是按鈕的連結，例如「使用教學」「開啟網頁版」。
+slot variant?: secondary｜is-sm
+slot href: 連結
+slot text: 10 字內
+demo: {"variant": "secondary", "href": "guide/", "text": "使用教學"}
+-->
+<a class="btn {{variant}}" href="{{href}}">{{text}}</a>
+</template>
+
+<template id="A2" data-name="按鈕列" data-group="動作">
+<!--
+用途：多顆按鈕橫排。
+slot buttons: 只能放 A1
+demo: {"buttons": "<a class=\"btn\" href=\"#\">主要動作</a><a class=\"btn secondary\" href=\"#\">次要動作</a>"}
+-->
+<div class="actions">{{{buttons:A1}}}</div>
+</template>
+
+<template id="A3" data-name="商店下載鈕" data-group="動作">
+<!--
+用途：App Store／Google Play 下載。
+slot stores[]: {href, name, action}
+demo: {"stores": [{"href": "#", "name": "App Store", "action": "下載"}, {"href": "#", "name": "Google Play", "action": "下載"}]}
+-->
+<div class="stores">
+  <a class="store" data-each="stores" href="{{href}}" target="_blank" rel="noopener"><strong>{{name}}</strong><span>{{action}}</span></a>
+</div>
+</template>
+
+<template id="A4" data-name="標籤連結列" data-group="動作">
+<!--
+用途：語言切換、段落跳轉。目前所在的連結 current 填 page。
+slot label: aria-label，例如「語言」「本頁段落」
+slot links[]: {href, text, current?, lang?}
+demo: {"label": "本頁段落", "links": [{"href": "#demo", "text": "操作示範"}, {"href": "#settings", "text": "設定"}]}
+-->
+<nav class="chips" aria-label="{{label}}">
+  <a class="chip" data-each="links" href="{{href}}" aria-current="{{current}}" lang="{{lang}}" hreflang="{{lang}}">{{text}}</a>
+</nav>
+</template>
+
+<template id="A4:buttons" data-name="標籤按鈕列" data-group="動作">
+<!--
+用途：快速套用、篩選這類一排小按鈕；前面可加 A4:label。
+slot label: aria-label
+slot chips[]: {text, id?}
+demo: {"label": "快速套用", "chips": [{"text": "20／10 × 8"}, {"text": "EMOM 10"}]}
+-->
+<div class="chips" role="group" aria-label="{{label}}">
+  <button class="chip" data-each="chips" type="button" id="{{id}}">{{text}}</button>
+</div>
+</template>
+
+<template id="A4:label" data-name="標籤列標題" data-group="動作">
+<!--
+用途：A4:buttons 上方的小標。
+slot text: 標題
+demo: {"text": "快速套用"}
+-->
+<span class="chips-label">{{text}}</span>
+</template>
+
+<template id="A4:tabs" data-name="分頁切換" data-group="動作">
+<!--
+用途：同一區塊切換不同內容（裝置、配置）。第一個分頁 pressed 填 true，其餘 false 並加 hidden。
+slot mode?=click: 填 hover 時滑鼠移入也會切換
+slot label: aria-label
+slot tabs[]: {key, text, pressed, hidden?, panel}
+demo: {"mode": "hover", "label": "選擇裝置", "tabs": [{"key": "ios", "text": "iPhone", "pressed": "true", "panel": "<p>iPhone 的內容。</p>"}, {"key": "android", "text": "Android", "pressed": "false", "hidden": true, "panel": "<p>Android 的內容。</p>"}]}
+-->
+<div data-tabs="{{mode}}">
+  <div class="chips" role="group" aria-label="{{label}}">
+    <button class="chip" data-each="tabs" type="button" data-tab="{{key}}" aria-pressed="{{pressed}}">{{text}}</button>
+  </div>
+  <div data-each="tabs" data-tab-panel="{{key}}" {{hidden}}>{{{panel}}}</div>
+</div>
+</template>
+
+<template id="A5" data-name="分段切換" data-group="動作">
+<!--
+用途：2–4 個互斥選項，切換「看什麼」。
+slot legend: 給讀屏器的群組名稱
+slot name: radio 的 name
+slot options[]: {value, text, checked?}
+demo: {"legend": "統計對象", "name": "demo-target", "options": [{"value": "output", "text": "轉換結果", "checked": true}, {"value": "source", "text": "原文"}]}
+-->
+<fieldset class="segmented">
+  <legend class="visually-hidden">{{legend}}</legend>
+  <label data-each="options"><input type="radio" name="{{name}}" value="{{value}}" {{checked}}><span>{{text}}</span></label>
+</fieldset>
+</template>
+
+<template id="A6" data-name="選項卡" data-group="動作">
+<!--
+用途：主要模式選擇，選中變墨色加硬陰影。
+slot legend: 群組名稱
+slot name: radio 的 name
+slot options[]: {value, title, desc, checked?}
+demo: {"legend": "訓練模式", "name": "demo-mode", "options": [{"value": "fortime", "title": "FOR TIME", "desc": "正數計時，完成就停止", "checked": true}, {"value": "tabata", "title": "TABATA", "desc": "動作與休息交替"}, {"value": "emom", "title": "EMOM", "desc": "每個間隔開始一輪"}]}
+-->
+<fieldset class="options">
+  <legend>{{legend}}</legend>
+  <div class="option-grid">
+    <label class="option" data-each="options"><input type="radio" name="{{name}}" value="{{value}}" {{checked}}><span><strong>{{title}}</strong><small>{{desc}}</small></span></label>
+  </div>
+</fieldset>
+</template>
+
+<template id="A7" data-name="說明鈕" data-group="動作">
+<!--
+用途：圓形「?」，開啟 D1（is-narrow）說明對話框。放在 F1:title 標題旁。
+slot dialog: 對話框 id
+slot label: aria-label，例如「查看 FOR TIME 範例」
+demo: {"dialog": "demo-help", "label": "查看 FOR TIME 範例"}
+-->
+<a class="icon-btn" href="#{{dialog}}" data-dialog-open aria-haspopup="dialog" aria-label="{{label}}">?</a>
+</template>
+
+<!-- ===================== 表單 ===================== -->
+
+<template id="F1" data-name="表單面板" data-group="表單">
+<!--
+用途：卡片內一組輸入 → 輸出。依序放 F1:title 或 h3、F2 欄位、A1（is-block）、F6、F10。
+slot id: form 的 id
+slot content: 面板內容
+demo: {"id": "demo-form", "content": "<h3>時間 → 分鐘</h3><p class=\"meta\">面板內容</p>"}
+-->
+<form class="panel" id="{{id}}">{{{content}}}</form>
+</template>
+
+<template id="F1:title" data-name="面板標題" data-group="表單">
+<!--
+用途：雙欄操作區每一欄的標題，可在標題旁放 A7。
+slot title: 標題
+slot help?: 放 A7
+slot desc?: 一句說明
+demo: {"title": "時間設定", "help": "<a class=\"icon-btn\" href=\"#demo-sheet\" data-dialog-open aria-haspopup=\"dialog\" aria-label=\"查看範例\">?</a>", "desc": "由 00:00 正數，可設時間上限。"}
+-->
+<div class="panel-title">
+  <div><strong>{{title}}</strong>{{{help:A7}}}</div>
+  <small data-if="desc">{{desc}}</small>
+</div>
+</template>
+
+<template id="F1:section" data-name="面板分段" data-group="表單">
+<!--
+用途：面板內加上框線的分段，例如「快速套用」。
+slot content: 分段內容
+demo: {"content": "<span class=\"chips-label\">快速套用</span>"}
+-->
+<div class="panel-section">{{{content}}}</div>
+</template>
+
+<template id="F2" data-name="文字欄位" data-group="表單">
+<!--
+用途：label＋單行輸入＋提示。數字、時間欄位 num 填 num。
+slot id: input id
+slot label: 欄位名稱
+slot type?=text: 可填 number、date、email、url、search
+slot name?: input name
+slot value?: 預設值
+slot placeholder?: 範例值
+slot inputmode?: numeric 等
+slot num?: 填 num 使用等寬數字
+slot required?: true 為必填
+slot hint?: 提示，一句
+slot invalid?: 驗證失敗的初始狀態填 is-invalid（執行期由工具 JS 切換）
+demo: {"id": "demo-time", "label": "時間", "value": "09:30", "placeholder": "HH:mm", "inputmode": "numeric", "num": "num", "required": true, "hint": "24 小時制，例如 09:30"}
+demo: {"id": "demo-time-bad", "label": "時間", "value": "25:99", "num": "num", "hint": "請輸入 24 小時制時間，例如 09:30", "invalid": "is-invalid"}
+-->
+<div class="field {{invalid}}">
+  <label for="{{id}}">{{label}}</label>
+  <input id="{{id}}" class="{{num}}" type="{{type}}" name="{{name}}" value="{{value}}" placeholder="{{placeholder}}" inputmode="{{inputmode}}" ?hint.aria-describedby="{{id}}-hint" {{required}}>
+  <p class="hint" id="{{id}}-hint" data-if="hint">{{hint}}</p>
+</div>
+</template>
+
+<template id="F2:select" data-name="下拉欄位" data-group="表單">
+<!--
+用途：label＋下拉選單＋提示。
+slot id: select id
+slot label: 欄位名稱
+slot options[]: {value, text, selected?}
+slot hint?: 提示
+demo: {"id": "demo-prep", "label": "準備倒數", "options": [{"value": "0", "text": "直接開始"}, {"value": "10", "text": "10 秒", "selected": true}]}
+-->
+<div class="field">
+  <label for="{{id}}">{{label}}</label>
+  <select id="{{id}}" ?hint.aria-describedby="{{id}}-hint"><option data-each="options" value="{{value}}" {{selected}}>{{text}}</option></select>
+  <p class="hint" id="{{id}}-hint" data-if="hint">{{hint}}</p>
+</div>
+</template>
+
+<template id="F2:textarea" data-name="多行欄位" data-group="表單">
+<!--
+用途：label＋多行輸入＋提示。
+slot id: textarea id
+slot label: 欄位名稱
+slot placeholder?: 範例
+slot maxlength?: 字數上限
+slot hint?: 提示
+demo: {"id": "demo-source", "label": "原文", "placeholder": "例如：我愛台灣", "maxlength": "2000", "hint": "最多 2000 字。"}
+-->
+<div class="field">
+  <label for="{{id}}">{{label}}</label>
+  <textarea id="{{id}}" placeholder="{{placeholder}}" maxlength="{{maxlength}}" spellcheck="false" ?hint.aria-describedby="{{id}}-hint"></textarea>
+  <p class="hint" id="{{id}}-hint" data-if="hint">{{hint}}</p>
+</div>
+</template>
+
+<template id="F2:control" data-name="組合欄位" data-group="表單">
+<!--
+用途：label＋組合輸入元件（F3、F11）＋提示。
+slot id: 組合元件內第一個輸入的 id
+slot label: 欄位名稱
+slot control: 放 F3 或 F11
+slot hint?: 提示
+demo: {"id": "demo-rounds", "label": "總輪數", "control": "<div class=\"unit-input\"><input id=\"demo-rounds\" type=\"number\" min=\"1\" max=\"99\" value=\"8\" inputmode=\"numeric\"><span>輪</span></div>"}
+-->
+<div class="field">
+  <label for="{{id}}">{{label}}</label>
+  {{{control}}}
+  <p class="hint" data-if="hint">{{hint}}</p>
+</div>
+</template>
+
+<template id="F2:group" data-name="群組欄位" data-group="表單">
+<!--
+用途：沒有單一 input 可對應的欄位，例如 F12 數字增減器；用 span 當標題並由元件 aria-labelledby 指回。
+slot id: 標題 span 的 id
+slot label: 欄位名稱
+slot control: 放 F12
+slot hint?: 提示
+demo: {"id": "demo-vol-label", "label": "提示音量", "control": "<div class=\"stepper\" role=\"group\" aria-labelledby=\"demo-vol-label\"><button type=\"button\" data-step=\"-1\" aria-label=\"降低\">−</button><input type=\"number\" min=\"20\" max=\"100\" step=\"5\" value=\"50\" inputmode=\"numeric\" aria-labelledby=\"demo-vol-label\"><span aria-hidden=\"true\">%</span><button type=\"button\" data-step=\"1\" aria-label=\"提高\">+</button></div>"}
+-->
+<div class="field">
+  <span class="field-label" id="{{id}}">{{label}}</span>
+  {{{control}}}
+  <p class="hint" data-if="hint">{{hint}}</p>
+</div>
+</template>
+
+<template id="F2:row" data-name="欄位並排" data-group="表單">
+<!--
+用途：兩個或三個欄位並排，窄螢幕自動上下排。三欄 three 填 is-3。
+slot three?: 填 is-3
+slot fields: 只能放 F2
+demo: {"fields": "<div class=\"field\"><label for=\"demo-s\">開始日期</label><input id=\"demo-s\" type=\"date\"></div><div class=\"field\"><label for=\"demo-e\">結束日期</label><input id=\"demo-e\" type=\"date\"></div>"}
+demo: {"three": "is-3", "fields": "<div class=\"field\"><label for=\"demo-y\">年</label><input id=\"demo-y\" class=\"num\" type=\"number\"></div><div class=\"field\"><label for=\"demo-m\">月</label><input id=\"demo-m\" class=\"num\" type=\"number\"></div><div class=\"field\"><label for=\"demo-d\">日</label><input id=\"demo-d\" class=\"num\" type=\"number\"></div>"}
+-->
+<div class="field-row {{three}}">{{{fields:F2}}}</div>
+</template>
+
+<template id="F3" data-name="輸入框附按鈕" data-group="表單">
+<!--
+用途：輸入框右側附一顆按鈕，例如顯示／隱藏密碼。放在 F2:control。
+slot id: input id
+slot type?=text: 密碼填 password
+slot placeholder?: 範例
+slot button: 按鈕文字
+slot button_label: 按鈕的 aria-label
+demo: {"id": "demo-pw", "type": "password", "placeholder": "在這裡輸入", "button": "顯示", "button_label": "顯示內容"}
+-->
+<div class="input-group">
+  <input id="{{id}}" type="{{type}}" placeholder="{{placeholder}}" autocomplete="off" spellcheck="false">
+  <button type="button" aria-label="{{button_label}}">{{button}}</button>
+</div>
+</template>
+
+<template id="F4" data-name="開關" data-group="表單">
+<!--
+用途：單一設定的開啟／關閉。多個開關放在 F4:list。
+slot id: checkbox id
+slot label: 設定名稱
+slot hint?: 一句說明
+slot checked?: true 為預設開啟
+demo: {"id": "demo-switch", "label": "字首大寫", "hint": "「太難了」→ W94S06Xk7", "checked": true}
+-->
+<label class="switch"><span><strong>{{label}}</strong><small data-if="hint">{{hint}}</small></span><input type="checkbox" id="{{id}}" {{checked}}><i aria-hidden="true"></i></label>
+</template>
+
+<template id="F4:list" data-name="開關清單" data-group="表單">
+<!--
+用途：多個開關的固定間距。
+slot switches: 只能放 F4
+demo: {"switches": "<label class=\"switch\"><span><strong>移除聲調鍵</strong><small>「我愛你」→ ji9su</small></span><input type=\"checkbox\" id=\"demo-sw2\"><i aria-hidden=\"true\"></i></label>"}
+-->
+<div class="switches">{{{switches:F4}}}</div>
+</template>
+
+<template id="F5" data-name="滑桿" data-group="表單">
+<!--
+用途：有範圍的數值；拖動時 output 由 jerry-ui.js 同步。
+slot id: range id
+slot label: 欄位名稱
+slot min: 最小值
+slot max: 最大值
+slot step?: 間距
+slot value: 預設值
+demo: {"id": "demo-len", "label": "最少字元數", "min": "6", "max": "20", "value": "8"}
+-->
+<div class="range">
+  <label for="{{id}}">{{label}} <output for="{{id}}">{{value}}</output></label>
+  <input id="{{id}}" type="range" min="{{min}}" max="{{max}}" step="{{step}}" value="{{value}}">
+  <div class="scale"><span>{{min}}</span><span>{{max}}</span></div>
+</div>
+</template>
+
+<template id="F6" data-name="結果區" data-group="表單">
+<!--
+用途：運算結果。狀態一律用 JerryUI.setResult() 設定。程式值、密碼 code 填 is-code。
+slot id: output id
+slot code?: 填 is-code 使用等寬大字
+slot empty?: 空白時的提示，預設「結果會顯示於此」
+slot labelledby?: 搭配 F6:head 時填該標題 id
+slot state?: 初始狀態 is-success｜is-warn｜is-error；執行期一律用 JerryUI.setResult()
+slot text?: 初始結果
+demo: {"id": "demo-output", "empty": "結果會顯示於此"}
+demo: {"id": "demo-output-code", "code": "is-code", "labelledby": "demo-code-label", "state": "is-success", "text": "Ji394Su3"}
+demo: {"id": "demo-output-warn", "state": "is-warn", "text": "有 1 個字有多種讀音"}
+demo: {"id": "demo-output-error", "state": "is-error", "text": "無法轉換：含有非中文字元"}
+-->
+<output class="result {{code}} {{state}}" id="{{id}}" aria-live="polite" aria-labelledby="{{labelledby}}" data-empty="{{empty}}">{{text}}</output>
+</template>
+
+<template id="F6:head" data-name="結果區標題列" data-group="表單">
+<!--
+用途：結果區上方的標題與複製鈕；複製鈕由 jerry-ui.js 處理。
+slot id: 標題 id
+slot label: 標題
+slot target: 要複製的結果區 id
+slot button?=複製結果: 按鈕文字
+demo: {"id": "demo-code-label", "label": "轉換結果", "target": "demo-output-code", "button": "複製結果"}
+-->
+<div class="result-head">
+  <span class="field-label" id="{{id}}">{{label}}</span>
+  <button class="btn is-sm" type="button" data-copy="{{target}}">{{button}}</button>
+</div>
+</template>
+
+<template id="F7" data-name="量表" data-group="表單">
+<!--
+用途：強度、進度。上方搭配 F7:head；進度用 JerryUI.setMeter() 更新。
+slot label: aria-label 前綴，例如「安全強度」
+slot value: 0–100
+demo: {"label": "安全強度", "value": "60"}
+-->
+<div class="meter" role="img" aria-label="{{label}} {{value}}%"><span style="--value: {{value}}%"></span></div>
+</template>
+
+<template id="F7:head" data-name="量表標題列" data-group="表單">
+<!--
+用途：量表上方的名稱與評語。評語等級 level：空白（不足）、is-mid、is-good。
+slot label: 名稱
+slot status: 評語
+slot level?: is-mid｜is-good
+demo: {"label": "安全強度", "status": "還差一點", "level": "is-mid"}
+demo: {"label": "安全強度", "status": "很安全", "level": "is-good"}
+demo: {"label": "安全強度", "status": "太弱"}
+-->
+<div class="meter-head"><span>{{label}}</span><strong class="{{level}}">{{status}}</strong></div>
+</template>
+
+<template id="F8" data-name="檢核清單" data-group="表單">
+<!--
+用途：規則逐條打勾。每列 state：空白（未檢查）、is-pass、is-fail。
+slot items[]: {text, state?}
+demo: {"items": [{"text": "至少 8 個字元", "state": "is-pass"}, {"text": "包含數字", "state": "is-pass"}, {"text": "包含特殊符號"}, {"text": "不是常見密碼", "state": "is-fail"}]}
+-->
+<ul class="checklist" aria-live="polite">
+  <li data-each="items" class="{{state}}">{{text}}</li>
+</ul>
+</template>
+
+<template id="F9" data-name="雙欄操作區" data-group="表單">
+<!--
+用途：左輸入右結果／設定；窄螢幕上下排。兩欄各放一個 L5 或 F1。
+slot left: 左欄
+slot right: 右欄
+demo: {"left": "<div class=\"stack\"><p class=\"meta\">左欄</p></div>", "right": "<div class=\"stack\"><p class=\"meta\">右欄</p></div>"}
+-->
+<div class="split">{{{left}}}{{{right}}}</div>
+</template>
+
+<template id="F10" data-name="狀態訊息" data-group="表單">
+<!--
+用途：表單下方一行狀態。錯誤 role 填 alert；一般填 status。用 JerryUI.setStatus() 更新。
+slot id: 元素 id
+slot role: alert｜status
+slot state?: is-ok｜is-error
+slot text?: 初始文字
+demo: {"id": "demo-status", "role": "alert", "state": "is-error", "text": "請輸入 24 小時制時間，例如 09:30"}
+demo: {"id": "demo-status-ok", "role": "status", "state": "is-ok", "text": "已套用設定"}
+-->
+<p class="status {{state}}" id="{{id}}" role="{{role}}">{{text}}</p>
+</template>
+
+<template id="F11" data-name="單位輸入" data-group="表單">
+<!--
+用途：數字＋單位。放在 F2:control。
+slot id: input id
+slot min: 最小值
+slot max: 最大值
+slot value: 預設值
+slot unit: 單位
+demo: {"id": "demo-rounds2", "min": "1", "max": "99", "value": "8", "unit": "輪"}
+-->
+<div class="unit-input"><input id="{{id}}" type="number" min="{{min}}" max="{{max}}" value="{{value}}" inputmode="numeric"><span>{{unit}}</span></div>
+</template>
+
+<template id="F11:time" data-name="分秒輸入" data-group="表單">
+<!--
+用途：分＋秒。放在 F2:control，label 的 for 指向 {id}-min。
+slot id: id 前綴，產生 {id}-min、{id}-sec
+slot minutes: 預設分
+slot seconds: 預設秒
+demo: {"id": "demo-limit", "minutes": "20", "seconds": "0"}
+-->
+<div class="unit-input is-time"><input id="{{id}}-min" type="number" min="0" max="99" value="{{minutes}}" inputmode="numeric"><span>分</span><input id="{{id}}-sec" type="number" min="0" max="59" value="{{seconds}}" inputmode="numeric" aria-label="秒"><span>秒</span></div>
+</template>
+
+<template id="F12" data-name="數字增減器" data-group="表單">
+<!--
+用途：小範圍數值用 − ＋ 調整，jerry-ui.js 依 step／min／max 處理。放在 F2:group。
+slot labelledby: F2:group 標題的 id
+slot min: 最小值
+slot max: 最大值
+slot step?: 間距
+slot value: 預設值
+slot unit?: 單位
+slot down: − 的 aria-label
+slot up: ＋ 的 aria-label
+demo: {"labelledby": "demo-vol-label", "min": "20", "max": "100", "step": "5", "value": "50", "unit": "%", "down": "降低音量", "up": "提高音量"}
+-->
+<div class="stepper" role="group" aria-labelledby="{{labelledby}}">
+  <button type="button" data-step="-1" aria-label="{{down}}">−</button>
+  <input type="number" min="{{min}}" max="{{max}}" step="{{step}}" value="{{value}}" inputmode="numeric" aria-labelledby="{{labelledby}}">
+  <span aria-hidden="true" data-if="unit">{{unit}}</span>
+  <button type="button" data-step="1" aria-label="{{up}}">+</button>
+</div>
+</template>
+
+<template id="F13" data-name="徽章列" data-group="表單">
+<!--
+用途：已符合項目的摘要。每項 state：空白、is-pass、is-fail。
+slot label: aria-label
+slot items[]: {text, state?}
+demo: {"label": "已符合的項目", "items": [{"text": "長度 12 以上", "state": "is-pass"}, {"text": "含數字", "state": "is-pass"}, {"text": "含特殊符號"}]}
+-->
+<ul class="badges" aria-label="{{label}}">
+  <li data-each="items" class="badge {{state}}">{{text}}</li>
+</ul>
+</template>
+
+<!-- ===================== 內容 ===================== -->
+
+<template id="X1" data-name="範例展示" data-group="內容">
+<!--
+用途：輸入 → 輸出的一行示範。
+slot label: aria-label
+slot input: 輸入
+slot output: 輸出
+demo: {"label": "轉換範例", "input": "我愛你", "output": "Ji394Su3"}
+-->
+<div class="example" aria-label="{{label}}"><span>{{input}}</span><span aria-hidden="true">→</span><code class="keys">{{output}}</code></div>
+</template>
+
+<template id="X2" data-name="步驟" data-group="內容">
+<!--
+用途：純文字操作步驟。
+slot steps[]: 字串，可含 B2:ui
+demo: {"steps": ["在任何 App 長按，圈選要轉換的文字。", "按「<span class=\"ui\">分享</span>」。"]}
+-->
+<ol class="steps">
+  <li data-each="steps">{{{.}}}</li>
+</ol>
+</template>
+
+<template id="X2:illustrated" data-name="附圖步驟" data-group="內容">
+<!--
+用途：每步一張示意圖的操作步驟。
+slot steps[]: {img, title, text}
+demo: {"steps": [{"img": "../assets/jerry.png", "title": "點「分享」", "text": "Safari 點下方工具列的分享鈕。"}, {"img": "../assets/jerry.png", "title": "點「加入主畫面」", "text": "分享選單往下滑就會看到。"}]}
+-->
+<ol class="steps is-illustrated">
+  <li data-each="steps"><img src="{{img}}" alt="" width="90" height="90"><div><strong>{{title}}</strong><p>{{{text}}}</p></div></li>
+</ol>
+</template>
+
+<template id="X3" data-name="截圖" data-group="內容">
+<!--
+用途：截圖，點了開原圖。手機截圖 variant 填 is-device；文字繞排填 is-float。
+slot variant?: is-device｜is-float
+slot src: 圖片
+slot full?: 原圖連結，預設同 src
+slot alt: 說明
+slot width: 寬
+slot height: 高
+slot caption?: 圖說
+demo: {"src": "../assets/jerry.png", "full": "../assets/jerry.png", "alt": "截圖說明", "width": "128", "height": "128", "caption": "Android 設定頁"}
+demo: {"variant": "is-device", "src": "../assets/jerry.png", "alt": "手機截圖", "width": "128", "height": "128"}
+-->
+<figure class="shot {{variant}}"><a href="{{full}}"><img src="{{src}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy"></a><figcaption data-if="caption">{{caption}}</figcaption></figure>
+</template>
+
+<template id="X3:video" data-name="示範影片" data-group="內容">
+<!--
+用途：操作示範影片，不自動下載。手機錄影 variant 填 is-device。
+slot variant?: is-device
+slot src: 影片
+slot poster?: 封面
+slot label: aria-label
+slot width: 寬
+slot height: 高
+slot caption?: 圖說
+demo: {"variant": "is-device", "src": "demo.mp4", "label": "操作示範", "width": "480", "height": "1040", "caption": "iPhone（模擬器）"}
+-->
+<figure class="shot {{variant}}"><video width="{{width}}" height="{{height}}" poster="{{poster}}" controls muted loop playsinline preload="none" aria-label="{{label}}"><source src="{{src}}" type="video/mp4"></video><figcaption data-if="caption">{{caption}}</figcaption></figure>
+</template>
+
+<template id="X3:row" data-name="截圖並排" data-group="內容">
+<!--
+用途：兩到三張截圖並排。
+slot shots: 只能放 X3
+demo: {"shots": "<figure class=\"shot\"><a href=\"../assets/jerry.png\"><img src=\"../assets/jerry.png\" alt=\"截圖一\" width=\"128\" height=\"128\" loading=\"lazy\"></a></figure><figure class=\"shot\"><a href=\"../assets/jerry.png\"><img src=\"../assets/jerry.png\" alt=\"截圖二\" width=\"128\" height=\"128\" loading=\"lazy\"></a></figure>"}
+-->
+<div class="shot-row">{{{shots:X3}}}</div>
+</template>
+
+<template id="X3:demo" data-name="影片配步驟" data-group="內容">
+<!--
+用途：示範影片在左、步驟在右；窄螢幕上下排。
+slot video: 放 X3:video
+slot steps: 放 X2
+demo: {"video": "<figure class=\"shot is-device\"><video width=\"480\" height=\"1040\" controls muted loop playsinline preload=\"none\" aria-label=\"示範\"><source src=\"demo.mp4\" type=\"video/mp4\"></video></figure>", "steps": "<ol class=\"steps\"><li>步驟在右。</li></ol>"}
+-->
+<div class="demo">{{{video:X3}}}{{{steps:X2}}}</div>
+</template>
+
+<template id="X4" data-name="逐項對應" data-group="內容">
+<!--
+用途：逐字拆解。多種可能 state 填 is-alt；無法對應填 is-error。
+slot label: aria-label
+slot items[]: {src, out, state?}
+demo: {"label": "逐字對應", "items": [{"src": "我", "out": "ji3"}, {"src": "愛", "out": "94", "state": "is-alt"}, {"src": "☺", "out": "?", "state": "is-error"}]}
+-->
+<ul class="tokens" aria-label="{{label}}">
+  <li data-each="items" class="{{state}}"><span class="src">{{src}}</span><span class="out">{{out}}</span></li>
+</ul>
+</template>
+
+<template id="X5" data-name="數據格" data-group="內容">
+<!--
+用途：統計數字。總計放第一格，state 填 is-total。
+slot items[]: {label, value, state?}
+demo: {"items": [{"label": "總字數", "value": "12", "state": "is-total"}, {"label": "數字", "value": "4"}, {"label": "英文大寫", "value": "2"}]}
+-->
+<dl class="stats" aria-live="polite">
+  <div data-each="items" class="stat {{state}}"><dt>{{label}}</dt><dd>{{value}}</dd></div>
+</dl>
+</template>
+
+<template id="X6" data-name="名詞說明" data-group="內容">
+<!--
+用途：名詞與解釋，dt 內放一句副標。
+slot items[]: {term, sub, text}
+demo: {"items": [{"term": "FOR TIME", "sub": "份量固定，越快越好", "text": "做完指定的動作與次數，成績是完成時間。"}, {"term": "AMRAP", "sub": "時間固定，越多越好", "text": "在倒數時間內循環動作。"}]}
+-->
+<dl class="def-list">
+  <j-group data-each="items"><dt>{{term}}<small>{{sub}}</small></dt><dd>{{{text}}}</dd></j-group>
+</dl>
+</template>
+
+<!-- ===================== 疊層與標記 ===================== -->
+
+<template id="D1" data-name="對話框" data-group="疊層">
+<!--
+用途：功能說明、警告、分享。開啟鈕是 href="#id" 加 data-dialog-open 的連結（C4、A7）。說明類 variant 填 is-narrow。
+slot id: 對話框 id
+slot variant?: is-narrow
+slot accent?: 頂邊重點色，accent-coral｜accent-violet｜accent-blue｜accent-green
+slot eyebrow?: 眉題
+slot title: 標題
+slot content: 內文
+slot close: 底部按鈕文字，例如「知道了」
+demo: {"id": "demo-sheet", "eyebrow": "1.1.0 版新功能", "title": "背景繼續計時", "content": "<p>切到其他 App 或鎖定螢幕，計時照常。</p>", "close": "知道了"}
+demo: {"id": "demo-help", "variant": "is-narrow", "accent": "accent-violet", "title": "FOR TIME 範例", "content": "<p>21-15-9 次，越快越好。</p>", "close": "我知道了"}
+-->
+<dialog class="sheet {{variant}} {{accent}}" id="{{id}}" aria-labelledby="{{id}}-title">
+  <div class="sheet-body" tabindex="-1" autofocus>
+    <div class="sheet-head">
+      <div><p class="eyebrow" data-if="eyebrow">{{eyebrow}}</p><h2 id="{{id}}-title">{{title}}</h2></div>
+      <button class="sheet-x" type="button" data-dialog-close aria-label="關閉">×</button>
+    </div>
+    {{{content}}}
+    <p class="sheet-foot"><button class="btn" type="button" data-dialog-close>{{close}}</button></p>
+  </div>
+</dialog>
+</template>
+
+<template id="D2" data-name="全螢幕執行畫面" data-group="疊層">
+<!--
+用途：計時、播放類工具執行中的畫面，放在 .wrap 之後，預設 hidden，由工具 JS 切換。
+slot id: 區塊 id
+slot hidden?: true 為預設隱藏
+slot mode: 左上模式名
+slot info: 右上狀態
+slot label: 階段名稱
+slot value: 大數字
+slot datetime: time 的 datetime
+slot sub: 大數字下方一行
+slot note?: 小字提示
+slot controls[]: {id, text, state?}，主要動作 state 填 is-primary、完成填 is-done
+demo: {"id": "demo-stage", "mode": "TABATA", "info": "螢幕常亮：已開啟", "label": "動作", "value": "00:15", "datetime": "PT15S", "sub": "第 3 ／ 8 輪", "note": "接下來 · 休息 10 秒", "controls": [{"id": "demo-pause", "text": "暫停", "state": "is-primary"}, {"id": "demo-reset", "text": "重置"}, {"id": "demo-done", "text": "完成", "state": "is-done"}]}
+-->
+<section class="stage" id="{{id}}" aria-labelledby="{{id}}-label" {{hidden}}>
+  <div class="stage-top"><span>{{mode}}</span><span>{{info}}</span></div>
+  <div class="stage-main">
+    <p class="stage-label" id="{{id}}-label">{{label}}</p>
+    <time class="stage-value" datetime="{{datetime}}">{{value}}</time>
+    <div class="stage-progress" aria-hidden="true"><span></span></div>
+    <p class="stage-sub">{{sub}}</p>
+    <p class="stage-note" data-if="note">{{note}}</p>
+  </div>
+  <div class="stage-controls">
+    <button data-each="controls" class="btn {{state}}" type="button" id="{{id}}">{{text}}</button>
+  </div>
+</section>
+</template>
+
+<template id="M1" data-name="Jerry 標記圖" data-group="疊層">
+<!--
+用途：每頁 <body> 結尾前一張。
+slot src?=jerry.png: 子路徑部署改相對路徑
+demo: {"src": "../assets/jerry.png"}
+-->
+<img class="jerry-mark" src="{{src}}" width="1" height="1" alt="" aria-hidden="true">
+</template>
+
+</body>
+</html>

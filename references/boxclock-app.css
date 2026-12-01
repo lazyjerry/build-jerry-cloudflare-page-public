@@ -1,0 +1,382 @@
+/* BOX CLOCK App 網站：沿用 App 與網頁版的格線紙底、直角卡片加墨色錯位陰影。不載入外部字體，用系統字型。 */
+/* 色彩取自 App 的 BoxClockTheme（site_test 比對），App 只有亮色，網站也不做深色。 */
+:root {
+  --paper: #f5f3ed;
+  --grid: rgba(23, 30, 52, 0.051);
+  --card: #fffef9;
+  --ink: #171e34;
+  --muted: #707486;
+  --coral: #ed735f;
+  /* coral 當文字對比只有 2.9:1，連結用同色相加深到 AA。 */
+  --coral-ink: #b6402c;
+  --shadow: #171e34;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font: 16px/1.7 -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFang SC", "Noto Sans TC", "Noto Sans SC", "Microsoft JhengHei", Roboto, sans-serif;
+}
+body:lang(zh-Hans) {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", Roboto, sans-serif;
+}
+
+a { color: var(--coral-ink); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 48px; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.brand img { width: 40px; height: 40px; border-radius: 9px; }
+.langs { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang {
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card {
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-top: 7px solid var(--coral);
+  box-shadow: 6px 6px 0 var(--shadow);
+  padding: 20px 20px 22px;
+  margin: 0 0 28px;
+}
+
+h1 { font-size: clamp(28px, 7vw, 40px); line-height: 1.25; margin: 0 0 12px; }
+h2 { font-size: 20px; line-height: 1.4; margin: 0 0 8px; }
+h3 { font-size: 17px; margin: 18px 0 4px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin: 4px 0; }
+.lead { font-size: 18px; color: var(--muted); }
+.meta { color: var(--muted); font-size: 14px; }
+/* App 裡的按鈕與選項名稱。 */
+.ui { font-weight: 800; white-space: nowrap; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 16px 32px;
+  align-items: center;
+}
+.hero-icon {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border: 2px solid var(--ink);
+  border-radius: 44px;
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-icon { max-width: 140px; border-radius: 31px; order: -1; }
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 14px 0 4px;
+}
+.mode {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 12px 14px;
+}
+.mode h3 {
+  margin: 0 0 2px;
+  font: 800 17px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+.mode p { margin: 0; font-size: 15px; }
+.mode .tag { color: var(--coral-ink); font-weight: 700; font-size: 14px; }
+
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.store {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 170px;
+  border: 2px solid var(--ink);
+  padding: 8px 16px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--card);
+}
+.store strong { font-size: 17px; }
+.store span { font-size: 13px; color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-top: 6px; }
+.cta {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.cta.secondary { background: var(--card); color: var(--ink); border: 2px solid var(--ink); padding: 8px 16px; }
+
+/* 使用教學：段落跳轉。 */
+.jump { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-top: 6px; }
+.jump a {
+  border: 2px solid var(--ink);
+  padding: 4px 12px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.steps { margin: 0 0 12px; padding-left: 24px; }
+.steps li { margin: 0 0 10px; }
+
+/* muted 在紙色底上對比不到 4.5:1，頁尾用 ink。 */
+footer { color: var(--ink); font-size: 14px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; }
+
+/* 使用教學的操作示範影片：iPhone 與 Android 並排，窄螢幕改成上下。不自動播放，按下才下載。 */
+.demos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 240px));
+  gap: 16px 24px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.demos figure { margin: 0; }
+.demos video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: var(--paper);
+}
+.demos figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 6px; }
+@media (max-width: 520px) {
+  .demos { grid-template-columns: minmax(0, 260px); }
+}
+
+/* 使用教學「設定」段落的截圖：寬螢幕靠右、文字繞排，每個小標從截圖下方開始；窄螢幕置中排在文字前。 */
+.shot { float: right; width: 260px; margin: 4px 0 16px 24px; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.shot figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 6px; }
+#settings h3 { clear: both; }
+#settings::after { content: ""; display: block; clear: both; }
+/* 縮小後圖中文字讀不出來，圖連到原圖。手機上聲音提示的圖 260 寬會佔掉大半個畫面，縮到 200。 */
+.shot a { display: block; cursor: zoom-in; }
+@media (max-width: 640px) {
+  .shot { float: none; width: auto; max-width: 200px; margin: 8px auto 12px; }
+}
+
+/* 使用教學「分享」段落：分享預覽與合成畫面在寬螢幕與手機都左右並排，兩張等高，點了開原圖。 */
+.shot-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 220px));
+  gap: 12px 24px;
+  justify-content: center;
+  margin: 4px 0 16px;
+}
+.shot-pair figure { margin: 0; }
+.shot-pair a { display: block; cursor: zoom-in; }
+.shot-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.shot-pair figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 6px; }
+@media (max-width: 640px) {
+  .shot-pair { gap: 12px; }
+}
+
+/* 新功能：最新版本的功能卡片，點了開對話框看說明。沒有 JS 或不支援 <dialog> 時，對話框排在頁尾當一般卡片，卡片連過去。 */
+.feature-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 14px 0 4px;
+}
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+.feature-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--shadow); }
+/* 縮圖底色是計時畫面的墨色；兩張卡的縮圖等高，文字才對齊。 */
+.feature-thumb {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  height: 200px;
+  padding: 10px;
+  background: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden;
+}
+.feature-thumb img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 10px; }
+.feature-text { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; font-size: 15px; }
+.feature-title { font-size: 17px; }
+.feature-text .more { margin-top: 4px; color: var(--coral-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .feature-card { transition: none; }
+  .feature-card:hover { transform: none; }
+}
+
+.feature-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-top: 7px solid var(--coral);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+.feature-dialog::backdrop { background: rgba(23, 30, 52, 0.6); }
+/* 打開時焦點放在內容開頭（autofocus），不給關閉鈕，免得一打開就出現焦點框；讀螢幕軟體也從標題讀起。 */
+.feature-sheet { padding: 0 20px 20px; }
+.feature-sheet:focus { outline: none; }
+.feature-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 -20px 12px;
+  padding: 16px 20px 10px;
+  background: var(--card);
+  border-bottom: 2px solid var(--ink);
+}
+.feature-head h2 { margin: 0; }
+.eyebrow { margin: 0; color: var(--coral-ink); font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+.feature-x {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.feature-sheet figure { margin: 0 0 14px; }
+.feature-sheet figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+}
+.feature-sheet figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 6px; }
+.feature-foot { display: flex; justify-content: flex-end; margin: 18px 0 0; }
+.feature-foot button {
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  padding: 10px 22px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.feature-x:focus-visible, .feature-foot button:focus-visible, .feature-card:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+html:not(.has-dialog) .feature-dialog { display: block; position: static; width: auto; max-height: none; margin: 0 0 28px; }
+html:not(.has-dialog) .feature-head { position: static; }
+html:not(.has-dialog) [data-feature-close] { display: none; }
+
+/* 分享給朋友：開啟鈕是指向分享圖的連結，對話框顯示同一張圖。沒有 JS 或不支援 <dialog> 時直接開圖，對話框不顯示。 */
+.share-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-top: 7px solid var(--coral);
+  box-shadow: 6px 6px 0 var(--shadow);
+}
+.share-dialog::backdrop { background: rgba(23, 30, 52, 0.6); }
+.share-sheet { display: grid; gap: 14px; padding: 16px 20px 20px; }
+.share-sheet:focus { outline: none; }
+.share-sheet h2 { margin: 0; }
+/* 圖寬同時受高度限制（圖是 4:5），iPhone 12 mini 上整個對話框連按鈕都放得下。 */
+.share-sheet img {
+  display: block;
+  width: min(100%, calc((100dvh - 320px) * 0.8));
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid var(--ink);
+}
+.share-hint { margin: 0; color: var(--muted); font-size: 14px; }
+.share-hint .on-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .share-hint .on-touch { display: inline; }
+  .share-hint .on-pointer { display: none; }
+}
+.share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.share-actions .action {
+  flex: 1 1 auto;
+  border: 2px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.share-actions .action.primary { background: var(--ink); color: var(--paper); }
+.share-actions [hidden] { display: none; }
+.share-actions .action:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+html:not(.has-dialog) .share-dialog { display: none; }
